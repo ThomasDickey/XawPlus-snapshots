@@ -1,5 +1,5 @@
 /*
- * $XTermId: AsciiSrc.c,v 1.15 2025/01/19 21:23:09 tom Exp $
+ * $XTermId: AsciiSrc.c,v 1.16 2025/12/16 00:28:04 tom Exp $
  * $Xorg: AsciiSrc.c,v 1.4 2001/02/09 02:03:42 xorgcvs Exp $
  */
 
@@ -342,8 +342,10 @@ ReplaceText(
 	    if (src->ascii_src.use_string_in_place &&
 		((src->ascii_src.length - (endPos - startPos)) <
 		 (src->ascii_src.piece_size - 1)))
-		start_piece->text[src->ascii_src.length - (endPos -
-		    startPos)] = '\0';
+		start_piece->text[
+				     src->ascii_src.length -
+				     (endPos - startPos)
+		    ] = '\0';
 	}
     }
 
@@ -383,7 +385,7 @@ ReplaceText(
 	    }
 
 	    fill = Min((int) (src->ascii_src.piece_size -
-		       start_piece->used), length);
+			      start_piece->used), length);
 
 	    ptr = start_piece->text + (startPos - start_first);
 	    MyStrncpy(ptr + fill, ptr,
@@ -969,7 +971,7 @@ InitStringOrFile(
 		    AsciiSrcObject src,
 		    Boolean newString)
 {
-    char *open_mode;
+    const char *open_mode;
     FILE *file;
     char fileName[TMPSIZ];
 
@@ -1170,7 +1172,7 @@ FreeAllPieces(
 
     if (first->prev != NULL)
 	(void)
-		      printf("Xaw AsciiSrc Object: possible memory leak in FreeAllPieces().\n");
+	    printf("Xaw AsciiSrc Object: possible memory leak in FreeAllPieces().\n");
 
     for (; first != NULL; first = next) {
 	next = first->next;

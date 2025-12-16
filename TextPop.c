@@ -1,5 +1,5 @@
 /*
- * $XTermId: TextPop.c,v 1.8 2025/01/19 22:33:18 tom Exp $
+ * $XTermId: TextPop.c,v 1.9 2025/12/16 00:23:47 tom Exp $
  * $Xorg: TextPop.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
@@ -86,52 +86,52 @@ static char *TEXT_NAME = "text";
 
 #define R_OFFSET      1
 
-static void CenterWidgetOnPoint(Widget /* w */
-				, XEvent * /* event */ );
-static void PopdownSearch(Widget /* w */
-			  , XtPointer /* closure */
-			  , XtPointer /* call_data */ );
-static void DoInsert(Widget /* w */ , XtPointer /* closure */
-		     , XtPointer /* call_data */ );
+static void CenterWidgetOnPoint(Widget /* w */ ,
+				XEvent * /* event */ );
+static void PopdownSearch(Widget /* w */ ,
+			  XtPointer /* closure */ ,
+			  XtPointer /* call_data */ );
+static void DoInsert(Widget /* w */ , XtPointer /* closure */ ,
+		     XtPointer /* call_data */ );
 static void _SetField(Widget /* new */ , Widget /* old */ );
-static void InitializeSearchWidget(struct SearchAndReplace * /* search */
-				   , XawTextScanDirection /* dir */
-				   , Boolean /* replace_active */ );
-static void SetResource(Widget /* w */ , char * /* res_name */
-			, XtArgVal /* value */ );
-static void SetSearchLabels(struct SearchAndReplace * /* search */
-			    , String /* msg1 */
-			    , String /* msg2 */
-			    , Boolean /* bell */ );
-static void DoReplaceOne(Widget /* w */ , XtPointer /* closure */
-			 , XtPointer /* call_data */ );
-static void DoReplaceAll(Widget /* w */ , XtPointer /* closure */
-			 , XtPointer /* call_data */ );
-static Widget CreateDialog(Widget /* parent */
-			   , char * /* ptr */
-			   , String /* name */
-			   , void (* /* func */
-			   ) (Widget, char *, Widget));
+static void InitializeSearchWidget(struct SearchAndReplace * /* search */ ,
+				   XawTextScanDirection /* dir */ ,
+				   Boolean /* replace_active */ );
+static void SetResource(Widget /* w */ , String /* res_name */ ,
+			XtArgVal /* value */ );
+static void SetSearchLabels(struct SearchAndReplace * /* search */ ,
+			    String /* msg1 */ ,
+			    String /* msg2 */ ,
+			    Boolean /* bell */ );
+static void DoReplaceOne(Widget /* w */ , XtPointer /* closure */ ,
+			 XtPointer /* call_data */ );
+static void DoReplaceAll(Widget /* w */ , XtPointer /* closure */ ,
+			 XtPointer /* call_data */ );
+static Widget CreateDialog(Widget /* parent */ ,
+			   char * /* ptr */ ,
+			   String /* name */ ,
+			   void (* /* func */ )
+			     (Widget, char *, Widget));
 static Widget GetShell(Widget /* w */ );
 static void SetWMProtocolTranslations(Widget /* w */ );
 static Boolean DoSearch(struct SearchAndReplace * /* search */ );
-static Boolean SetResourceByName(Widget /* shell */
-				 , char * /* name */
-				 , char * /* res_name */
-				 , XtArgVal /* value */ );
-static Boolean Replace(struct SearchAndReplace * /* search */
-		       , Boolean /* once_only */
-		       , Boolean /* show_current */ );
+static Boolean SetResourceByName(Widget /* shell */ ,
+				 char * /* name */ ,
+				 char * /* res_name */ ,
+				 XtArgVal /* value */ );
+static Boolean Replace(struct SearchAndReplace * /* search */ ,
+		       Boolean	/* once_only */,
+		       Boolean /* show_current */ );
 static char *GetString(Widget /* tw */ );
 static char *GetStringRaw(Widget /* tw */ );
-static void AddInsertFileChildren(Widget /* form */
-				  , char * /* ptr */
-				  , Widget /* tw */ );
-static Boolean InsertFileNamed(Widget /* tw */
-			       , char * /* str */ );
-static void AddSearchChildren(Widget /* form */
-			      , char * /* ptr */
-			      , Widget /* tw */ );
+static void AddInsertFileChildren(Widget /* form */ ,
+				  char * /* ptr */ ,
+				  Widget /* tw */ );
+static Boolean InsertFileNamed(Widget /* tw */ ,
+			       char * /* str */ );
+static void AddSearchChildren(Widget /* form */ ,
+			      char * /* ptr */ ,
+			      Widget /* tw */ );
 
 static char radio_trans_string[] =
 "<Btn1Down>,<Btn1Up>:   set() notify()";
@@ -1347,7 +1347,7 @@ SetResourceByName(
 static void
 SetResource(
 	       Widget w,
-	       char *res_name,
+	       String res_name,
 	       XtArgVal value)
 {
     Arg args[1];

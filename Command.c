@@ -1,11 +1,11 @@
 /*
- * $XTermId: Command.c,v 1.7 2024/04/29 00:04:37 tom Exp $
+ * $XTermId: Command.c,v 1.8 2025/12/16 00:29:48 tom Exp $
  * $Xorg: Command.c,v 1.5 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /************************************************************************
 
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2025  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -216,10 +216,11 @@ PaintCommandWidget(
 static Dimension
 CalcWidth(CommandWidget cbw)
 {
-    return (LEFT_OFFSET(cbw) + (unsigned) (cbw->label.label_width +
-					   2 * (cbw->label.internal_width +
-						cbw->command.highlight_thickness +
-						cbw->simple.borderWidth)));
+    return (Dimension) (LEFT_OFFSET(cbw) +
+			(unsigned) (cbw->label.label_width +
+				    2 * (cbw->label.internal_width +
+					 cbw->command.highlight_thickness +
+					 cbw->simple.borderWidth)));
 }
 
 static Dimension
@@ -264,7 +265,7 @@ RepositionLabel(
 
     case XtJustifyCenter:
     default:
-	newPos = (Position) (current->core.width - cbw->label.label_width /* + LEFT_OFFSET(cbw) */
+	newPos = (Position) (current->core.width - cbw->label.label_width	/* + LEFT_OFFSET(cbw) */
 	    ) / 2;
 	break;
     }
@@ -275,7 +276,7 @@ RepositionLabel(
 	newPos = leftedge;
     cbw->label.label_x = newPos;
     cbw->label.label_y = (Position) ((int) (current->core.height -
-				     cbw->label.label_height) / 2);
+					    cbw->label.label_height) / 2);
 
     /*
      * Left bitmap will be displayed at
@@ -283,7 +284,7 @@ RepositionLabel(
      */
     if (cbw->label.lbm_height != 0) {
 	cbw->label.lbm_y = (int) ((current->core.height -
-				  cbw->label.lbm_height) / 2 -
+				   cbw->label.lbm_height) / 2 -
 				  cbw->label.internal_height);
 	cbw->label.lbm_x = (int) (cbw->label.internal_width +
 				  cbw->command.highlight_thickness +
@@ -409,8 +410,9 @@ Initialize(
     cbw->core.height += Add;
     RepositionLabel(new, new);
     if (cbw->label.truncLabel)
-	TruncateLabelString((LabelWidget) new, (OldWidth -
-								       LEFT_OFFSET((LabelWidget) new)));
+	TruncateLabelString((LabelWidget) new,
+			    (Dimension) (OldWidth -
+					 LEFT_OFFSET((LabelWidget) new)));
 
     /* Initialize the help widget, if required */
 
@@ -466,9 +468,9 @@ Resize(Widget w)
 
     RepositionLabel(w, w);
     if (cbw->label.truncLabel)
-	TruncateLabelString((LabelWidget) w, (width - 2 *
-					      cbw->simple.borderWidth -
-					      LEFT_OFFSET(cbw)));
+	TruncateLabelString((LabelWidget) w,
+			    (Dimension) (width - 2 * cbw->simple.borderWidth -
+					 LEFT_OFFSET(cbw)));
 
     if (XtIsRealized(w) && (cbw->command.highlightMode == FALSE))
 	XawRaisedRectangle(w, offset, offset, width, height);
@@ -490,8 +492,10 @@ SetValues(
 {
     CommandWidget oldcbw = (CommandWidget) current;
     CommandWidget cbw = (CommandWidget) new;
-    Boolean redisplay = FALSE, NoWidthArg = TRUE, NoHeightArg = TRUE,
-    DoResize = FALSE;
+    Boolean redisplay = FALSE;
+    Boolean NoWidthArg = TRUE;
+    Boolean NoHeightArg = TRUE;
+    Boolean DoResize = FALSE;
     int i;
 
     if (oldcbw->command.useHelp != cbw->command.useHelp) {
@@ -552,10 +556,12 @@ SetValues(
     if (DoResize || (oldcbw->label.label != cbw->label.label)) {
 	RepositionLabel(current, new);
 	if (cbw->label.truncLabel)
-	    TruncateLabelString((LabelWidget) new, oldcbw->core.width -
-				(unsigned) (2 * (cbw->simple.borderWidth +
-				cbw->command.highlight_thickness)) -
-				LEFT_OFFSET(cbw));
+	    TruncateLabelString((LabelWidget) new,
+				(Dimension) (oldcbw->core.width -
+					     (unsigned) (2 *
+							 (cbw->simple.borderWidth +
+							  cbw->command.highlight_thickness)) -
+					     LEFT_OFFSET(cbw)));
 
 	redisplay = TRUE;
     }

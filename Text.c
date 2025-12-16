@@ -1,5 +1,5 @@
 /*
- * $XTermId: Text.c,v 1.14 2025/01/19 22:30:41 tom Exp $
+ * $XTermId: Text.c,v 1.15 2025/12/16 00:19:44 tom Exp $
  * $Xorg: Text.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
@@ -143,8 +143,10 @@ static XawTextSelectType defaultSelectTypes[] =
 };
 
 static XPointer defaultSelectTypesPtr = (XPointer) defaultSelectTypes;
-extern char *_XawDefaultTextTranslations1, *_XawDefaultTextTranslations2,
-*_XawDefaultTextTranslations3, *_XawDefaultTextTranslations4;
+extern char *_XawDefaultTextTranslations1;
+extern char *_XawDefaultTextTranslations2;
+extern char *_XawDefaultTextTranslations3;
+extern char *_XawDefaultTextTranslations4;
 static Dimension defWidth = 100;
 static Dimension defHeight = DEFAULT_TEXT_HEIGHT;
 
@@ -340,7 +342,7 @@ ClassInitialize(void)
 
     if (!XawFmt8Bit)
 	FMT8BIT = XawFmt8Bit = (unsigned long)
-								    XrmPermStringToQuark("FMT8BIT");
+	    XrmPermStringToQuark("FMT8BIT");
     if (!XawFmtWide)
 	XawFmtWide = (unsigned long) XrmPermStringToQuark("FMTWIDE");
 
@@ -582,7 +584,7 @@ Initialize(
 	ctx->core.height = (Dimension) VMargins(ctx);
 	if (ctx->text.sink != NULL)
 	    ctx->core.height += (Dimension)
-								 XawTextSinkMaxHeight(ctx->text.sink, 1);
+		XawTextSinkMaxHeight(ctx->text.sink, 1);
     }
 
     if (ctx->text.scroll_vert != XawtextScrollNever) {
@@ -709,9 +711,7 @@ InsertCursor(
 			      ctx->text.lt.info[line].y) + 1);
 	else
 	    y += (Position) ((ctx->text.lt.info[line].y -
-									    ctx->text.lt.info[line
-									    -
-			      1].y) + 1);
+			      ctx->text.lt.info[line - 1].y) + 1);
 
 	if (ctx->text.display_caret)
 	    XawTextSinkInsertCursor(ctx->text.sink, x, y, state);
@@ -790,7 +790,7 @@ _XawTextGetText(
 
     /* leave space for ZERO */
     tempResult = result = XtMalloc((unsigned) (((Cardinal) (right - left)) +
-				   ONE) * (unsigned) bytes);
+					       ONE) * (unsigned) bytes);
     while (left < right) {
 	left = SrcRead(ctx->text.source, left, &text, (int) (right - left));
 	if (!text.length)
@@ -1514,7 +1514,7 @@ VJump(
 	if ((old_top >= lt->top) && (old_top <= new_bot)) {
 	    int line = 0;
 	    for (; (line < lt->lines) && (old_top >
-		 lt->info[line].position); line++) ;
+					  lt->info[line].position); line++) ;
 	    _XawTextBuildLineTable(ctx, old_top, FALSE);
 	    _XawTextVScroll(ctx, -line);
 	} else
@@ -1569,7 +1569,7 @@ ConvertSelection(
 				    &std_length, format);
 
 	*value = XtMalloc((Cardinal) ((unsigned) sizeof(Atom) * (size_t)
-				      (std_length + 7)));
+				        (std_length + 7)));
 	targetP = *(Atom **) value;
 	*length = std_length + 6;
 	*targetP++ = XA_STRING;
@@ -1934,7 +1934,7 @@ _SetSelection(
 	    if ((buffer = GetCutBufferNumber(selection)) != NOT_A_CUT_BUFFER) {
 		unsigned char *ptr, *tptr;
 		unsigned int amount, max_len = (unsigned)
-								      MAX_CUT_LEN(XtDisplay(w));
+		MAX_CUT_LEN(XtDisplay(w));
 		unsigned long len;
 
 		tptr = ptr = (unsigned char *) _XawTextGetSTRING(ctx, ctx->text.s.left,
@@ -1965,7 +1965,7 @@ _SetSelection(
 		while (len > max_len) {
 		    len -= max_len;
 		    tptr += max_len;
-		    amount = Min(len, max_len);
+		    amount = Min((unsigned) len, max_len);
 		    XChangeProperty(XtDisplay(w), RootWindow(XtDisplay(w), 0),
 				    selection, XA_STRING, 8, PropModeAppend,
 				    tptr, (int) amount);
@@ -2202,7 +2202,7 @@ DoSelection(
 	newType = ctx->text.s.type;
     else {
 	if ((abs((int) ((long) time - (long) ctx->text.lasttime)) <
-	    MULTI_CLICK_TIME) &&
+	     MULTI_CLICK_TIME) &&
 	    ((pos >= ctx->text.s.left) && (pos <= ctx->text.s.right))) {
 	    sarray = ctx->text.sarray;
 	    for (; *sarray != XawselectNull && *sarray != ctx->text.s.type;
@@ -2296,7 +2296,7 @@ DoSelection(
 	ctx->text.origSel.right = ctx->text.s.right;
 
 	if (pos >= ctx->text.s.left + ((ctx->text.s.right -
-				       ctx->text.s.left) / 2))
+					ctx->text.s.left) / 2))
 	    ctx->text.extendDir = XawsdRight;
 	else
 	    ctx->text.extendDir = XawsdLeft;
@@ -2327,19 +2327,19 @@ ExtendSelection(TextWidget ctx, XawTextPosition pos, Boolean motion)
 	ctx->text.origSel.type = ctx->text.s.type;
 
 	if (pos >= ctx->text.s.left + ((ctx->text.s.right -
-				       ctx->text.s.left) / 2))
+					ctx->text.s.left) / 2))
 	    ctx->text.extendDir = XawsdRight;
 	else
 	    ctx->text.extendDir = XawsdLeft;
     } else
 	/* check for change in extend direction */ if
-						       ((ctx->text.extendDir
-							== XawsdRight && pos
-							<=
-						       ctx->text.origSel.left) ||
-						       (ctx->text.extendDir
-							== XawsdLeft && pos
-							>= ctx->text.origSel.right)) {
+	    ((ctx->text.extendDir
+	      == XawsdRight && pos
+	      <=
+	      ctx->text.origSel.left) ||
+	     (ctx->text.extendDir
+	      == XawsdLeft && pos
+	      >= ctx->text.origSel.right)) {
 	ctx->text.extendDir = (ctx->text.extendDir == XawsdRight) ?
 	    XawsdLeft : XawsdRight;
 	ModifySelection(ctx, ctx->text.origSel.left, ctx->text.origSel.right);
@@ -2508,7 +2508,7 @@ _XawTextCheckResize(TextWidget ctx)
 
     if (XtMakeGeometryRequest(w, &rbox, &return_geom) == XtGeometryAlmost)
 	if (XtMakeGeometryRequest(w, &return_geom, (XtWidgetGeometry *)
-	    NULL) != XtGeometryYes)
+				  NULL) != XtGeometryYes)
 	    return;
 
     _XawTextBuildLineTable(ctx, ctx->text.lt.top, TRUE);
@@ -2563,7 +2563,8 @@ _XawTextSetSelection(
     if (nelems == 1 && !strcmp(list[0], "none"))
 	return;
     if (nelems == 0) {
-	static String defaultSel[2] = { "PRIMARY", NULL };
+	static String defaultSel[2] =
+	{"PRIMARY", NULL};
 	list = defaultSel;
 	nelems = 1;
     }
@@ -2933,8 +2934,8 @@ SetValues(Widget current,
 	newtw->text.margin.left = newtw->text.r_margin.left;
 	if (newtw->text.vbar != NULL)
 	    newtw->text.margin.left += (Position)
-						   (newtw->text.vbar->core.width +
-						   newtw->text.vbar->core.border_width);
+		(newtw->text.vbar->core.width +
+		 newtw->text.vbar->core.border_width);
 	redisplay = TRUE;
     }
 
@@ -2950,8 +2951,8 @@ SetValues(Widget current,
 	newtw->text.margin.bottom = newtw->text.r_margin.bottom;
 	if (newtw->text.hbar != NULL)
 	    newtw->text.margin.bottom += (Position)
-						     (newtw->text.hbar->core.height +
-						     newtw->text.hbar->core.border_width);
+		(newtw->text.hbar->core.height +
+		 newtw->text.hbar->core.border_width);
 	redisplay = TRUE;
     }
 

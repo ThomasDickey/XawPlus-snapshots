@@ -1,11 +1,11 @@
 /*
- * $XTermId: XawI18n.c,v 1.5 2025/01/19 21:28:27 tom Exp $
+ * $XTermId: XawI18n.c,v 1.6 2025/01/19 21:28:27 tom Exp $
  * $Xorg: XawI18n.c,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2015, 2022  Thomas E. Dickey
+Copyright 2015-2022,2025  Thomas E. Dickey
 Copyright 1991, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its

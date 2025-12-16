@@ -1,10 +1,10 @@
 /*
- * $XTermId: Sme.c,v 1.5 2025/01/19 21:25:00 tom Exp $
+ * $XTermId: Sme.c,v 1.6 2025/01/19 21:25:00 tom Exp $
  * $Xorg: Sme.c,v 1.4 2001/02/09 02:03:45 xorgcvs Exp $
  */
 
 /*
-Copyright 2022  Thomas E. Dickey
+Copyright 2022,2025  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its

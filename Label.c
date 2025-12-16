@@ -1,11 +1,11 @@
 /*
- * $XTermId: Label.c,v 1.10 2024/04/29 00:02:03 tom Exp $
+ * $XTermId: Label.c,v 1.11 2025/12/16 00:29:48 tom Exp $
  * $Xorg: Label.c,v 1.5 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /*************************************************************************
 
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2025  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -473,7 +473,7 @@ ClassInitialize(void)
 	{XtWidgetBaseOffset, (XtPointer) XtOffsetOf(LabelRec, core.screen),
 	 sizeof(Screen *)},
 	{XtWidgetBaseOffset, (XtPointer) XtOffsetOf(LabelRec,
-	 core.colormap), sizeof(Colormap)},
+						    core.colormap), sizeof(Colormap)},
     };
 
     XawInitializeWidgetSet();
@@ -527,8 +527,10 @@ Initialize(
     set_bitmap_info(lw, lw);	/* need core.height */
 
     if (lw->core.width == 0)	/* need label.lbm_width */
-	lw->core.width = (lw->label.label_width + (2 * lw->label.internal_width)
-			  + LEFT_OFFSET(lw));
+	lw->core.width = (Dimension) (lw->label.label_width +
+				      (unsigned) (2 *
+				      lw->label.internal_width) +
+				      LEFT_OFFSET(lw));
 
     lw->label.label_x = lw->label.label_y = 0;
     (*XtClass(new)->core_class.resize) (new);
@@ -620,7 +622,7 @@ Redisplay(
 
 	    if ((event == NULL) || (XRectInRegion(region, lw->label.lbm_x, lw->label.lbm_y,
 						  lw->label.lbm_width,
-				    lw->label.lbm_height) != RectangleOut)) {
+						  lw->label.lbm_height) != RectangleOut)) {
 		if (lw->label.label_depth == 1)
 		    XCopyPlane(XtDisplay(w), lw->label.left_bitmap,
 			       XtWindow(w), gc,
@@ -647,7 +649,7 @@ Redisplay(
 
 	if ((event == NULL) || (XRectInRegion(region, lw->label.label_x, lw->label.label_y,
 					      lw->label.label_width,
-				lw->label.label_height) != RectangleOut)) {
+					      lw->label.label_height) != RectangleOut)) {
 	    if (lw->label.encoding)	/* Label string with UCS2 code/UNICODE */
 	    {
 		char16 *wnl, *wlabel = (char16 *) label;
@@ -685,8 +687,8 @@ Redisplay(
 			    len = (int) (nl - label);
 			    _DrawLabelString(lw, label, (int) y, len);
 			    y += (Position)
-					     (lw->label.font->max_bounds.ascent
-					     + lw->label.font->max_bounds.descent);
+				(lw->label.font->max_bounds.ascent
+				 + lw->label.font->max_bounds.descent);
 			    label = nl + 1;
 			}
 		    }
@@ -936,7 +938,7 @@ TruncateLabelString(
     int usableWidth;
 
     if ((lw->label.pixmap == None) && (lw->label.label_len !=
-	MULTI_LINE_LABEL) &&
+				       MULTI_LINE_LABEL) &&
 	(lw->label.label != NULL)) {
 	/* Label string will be displayed and is not multi line:
 	 * Check if the string fits into the widget.
@@ -996,7 +998,7 @@ Reposition(
 
     case XtJustifyCenter:
     default:
-	newPos = (Position) (width - lw->label.label_width /* + LEFT_OFFSET(lw) */
+	newPos = (Position) (width - lw->label.label_width	/* + LEFT_OFFSET(lw) */
 	    ) / 2;
 	break;
     }
@@ -1020,7 +1022,7 @@ Resize(Widget w)
     if (strcmp(ownClassName, XtClass(w)->core_class.class_name) == 0) {
 	Reposition(lw, w->core.width, w->core.height);
 	if (lw->label.truncLabel)
-	    TruncateLabelString(lw, (w->core.width - LEFT_OFFSET(lw)));
+	    TruncateLabelString(lw, (Dimension) (w->core.width - LEFT_OFFSET(lw)));
 	compute_bitmap_offsets(lw, lw);
     }
 }
@@ -1203,10 +1205,12 @@ QueryGeometry(
     register LabelWidget lw = (LabelWidget) w;
 
     preferred->request_mode = CWWidth | CWHeight;
-    preferred->width = (lw->label.label_width + (2 *
-			lw->label.internal_width) +
-			LEFT_OFFSET(lw));
-    preferred->height = (Dimension) (lw->label.label_height + 2 * lw->label.internal_height);
+    preferred->width = (Dimension) (lw->label.label_width +
+				    (unsigned) (2 *
+				    lw->label.internal_width) +
+				    LEFT_OFFSET(lw));
+    preferred->height = (Dimension) (lw->label.label_height +
+				     (2 * lw->label.internal_height));
     if (((intended->request_mode & (CWWidth | CWHeight))
 	 == (CWWidth | CWHeight)) &&
 	intended->width == preferred->width &&

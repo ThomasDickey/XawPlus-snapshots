@@ -1,10 +1,10 @@
 /*
- * $XTermId: XawIm.c,v 1.14 2025/01/19 21:37:28 tom Exp $
+ * $XTermId: XawIm.c,v 1.15 2025/01/19 21:37:28 tom Exp $
  * $Xorg: XawIm.c,v 1.6 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /*
- * Copyright 2022,2024  Thomas E. Dickey
+ * Copyright 2022-2024,2025  Thomas E. Dickey
  * Copyright 1991 by OMRON Corporation
  *
  * Permission to use, copy, modify, distribute, and sell this software and its

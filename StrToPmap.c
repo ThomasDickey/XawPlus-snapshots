@@ -1,5 +1,5 @@
 /*
- * $XTermId: StrToPmap.c,v 1.4 2022/12/13 00:53:17 tom Exp $
+ * $XTermId: StrToPmap.c,v 1.5 2025/12/16 00:29:48 tom Exp $
  */
 
 /******************************************************************************************
@@ -22,7 +22,7 @@
  * XtAddConverter(XtRString, XtRPixmap, XawCvtStringToPixmap,
  *		   screenConvertArg, XtNumber(screenConvertArg));
  *
- * Copyright 2022  Thomas E. Dickey
+ * Copyright 2022,2025  Thomas E. Dickey
  * Copyright (c) Roland Krause 2002, roland_krause@freenet.de
  *
  * This module is free software; you can redistribute it and/or modify
@@ -59,41 +59,42 @@
  *
  ******************************************************************************************/
 
-void XawCvtStringToPixmap(args, numArgs, fromVal, toVal)
-XrmValuePtr args;
-Cardinal   *numArgs;
-XrmValuePtr fromVal;
-XrmValuePtr toVal;
+void
+XawCvtStringToPixmap(
+			XrmValuePtr args,
+			Cardinal *numArgs,
+			XrmValuePtr fromVal,
+			XrmValuePtr toVal)
 {
     static Pixmap pixmap, clipMask;
-    char *name = (char *)fromVal->addr;
+    char *name = (char *) fromVal->addr;
 
     /* Number of arguments correct ? */
 
-    if (*numArgs != 2)
-    {
-       XtWarning("XawCvtStringToPixmap: String to pixmap conversion "
-		 "needs screen and colormap arguments.\n");
-       return;
+    if (*numArgs != 2) {
+	XtWarning("XawCvtStringToPixmap: String to pixmap conversion "
+		  "needs screen and colormap arguments.\n");
+	return;
     }
     /* Check, if filename ends with `.xpm'. If so, try to convert the file
      * as XPM file format, else try bitmap file format.
      */
     if (strstr(name, ".xpm") == NULL)
-         pixmap = XmuLocateBitmapFile(*((Screen **)args[0].addr),
-				      name, NULL, 0, NULL, NULL, NULL, NULL);
-
-    else pixmap = XawLocatePixmapFile(*((Screen **)args[0].addr),
-				      *((Colormap *)args[1].addr),
-				      name, NULL, 0, NULL, NULL, &clipMask);
+	pixmap = XmuLocateBitmapFile(*((Screen **) args[0].addr),
+				     name, NULL, 0, NULL, NULL, NULL, NULL);
+    else
+	pixmap = XawLocatePixmapFile(*((Screen **) args[0].addr),
+				     *((Colormap *) args[1].addr),
+				     name, NULL, 0, NULL, NULL, &clipMask);
     /* Conversion failed ? */
 
-    if (pixmap == None) XtStringConversionWarning(name, "Pixmap");
+    if (pixmap == None)
+	XtStringConversionWarning(name, "Pixmap");
 
     /* Store the result */
 
     toVal->size = sizeof(Pixmap);
-    toVal->addr = (XtPointer)&pixmap;
+    toVal->addr = (XtPointer) &pixmap;
 }
 
 /******************************************************************************************
@@ -105,36 +106,40 @@ XrmValuePtr toVal;
  *
  ******************************************************************************************/
 
-void XawCvtStringToClipMask(args, numArgs, fromVal, toVal)
-XrmValuePtr args;
-Cardinal   *numArgs;
-XrmValuePtr fromVal;
-XrmValuePtr toVal;
+void
+XawCvtStringToClipMask(
+			  XrmValuePtr args,
+			  Cardinal *numArgs,
+			  XrmValuePtr fromVal,
+			  XrmValuePtr toVal)
 {
     static Pixmap clipMask;
-    char *name = (char *)fromVal->addr;
+    char *name = (char *) fromVal->addr;
 
     /* Number of arguments correct ? */
 
-    if (*numArgs != 2)
-    {
-       XtWarning("XawCvtStringToClipMask: String to clipMask conversion "
-		 "needs screen and colormap arguments.\n");
-       return;
+    if (*numArgs != 2) {
+	XtWarning("XawCvtStringToClipMask: String to clipMask conversion "
+		  "needs screen and colormap arguments.\n");
+	return;
     }
     /* Check, if filename ends with `.xpm'. If so, try to convert the file
      * as XPM file format, else try bitmap file format.
      */
     if (strstr(name, ".xpm") == NULL)
-      clipMask = XmuLocateBitmapFile(*((Screen **)args[0].addr), name, NULL, 0, NULL, NULL, NULL, NULL);
-    else (void)XawLocatePixmapFile(*((Screen **)args[0].addr), *((Colormap *)args[1].addr),
+	clipMask = XmuLocateBitmapFile(*((Screen **) args[0].addr),
+				       name, NULL, 0, NULL, NULL, NULL, NULL);
+    else
+	(void) XawLocatePixmapFile(*((Screen **) args[0].addr),
+				   *((Colormap *) args[1].addr),
 				   name, NULL, 0, NULL, NULL, &clipMask);
     /* Conversion failed ? */
 
-    if (clipMask == None) XtStringConversionWarning(name, "ClipMask");
+    if (clipMask == None)
+	XtStringConversionWarning(name, "ClipMask");
 
     /* Store the result */
 
     toVal->size = sizeof(Pixmap);
-    toVal->addr = (XtPointer)&clipMask;
+    toVal->addr = (XtPointer) &clipMask;
 }

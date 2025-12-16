@@ -1,11 +1,11 @@
 /*
- * $XTermId: Form.c,v 1.9 2024/04/29 00:02:54 tom Exp $
+ * $XTermId: Form.c,v 1.10 2025/12/16 00:29:48 tom Exp $
  * $Xorg: Form.c,v 1.4 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /**************************************************************************
 
-Copyright 2015-2022,2024  Thomas E. Dickey
+Copyright 2015-2024,2025  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -230,7 +230,7 @@ ClassInitialize(void)
 	{XtWidgetBaseOffset, (XtPointer) XtOffsetOf(WidgetRec, core.screen),
 	 sizeof(Screen *)},
 	{XtWidgetBaseOffset, (XtPointer) XtOffsetOf(WidgetRec,
-	 core.colormap), sizeof(Colormap)}
+						    core.colormap), sizeof(Colormap)}
     };
 
     XawInitializeWidgetSet();
@@ -545,26 +545,26 @@ Resize(Widget w)
 	    y = TransformCoord((*childP)->core.y, fw->form.old_height,
 			       fw->core.height, form->form.top);
 
-	    form->form.virtual_width =
-		TransformCoord((Position) ((*childP)->core.x
-					   + form->form.virtual_width
-					   + 2 * (*childP)->core.border_width),
-			       fw->form.old_width, fw->core.width,
-			       form->form.right)
-		- (x + 2 * (*childP)->core.border_width);
+	    form->form.virtual_width = (short)
+		(TransformCoord((Position) ((*childP)->core.x
+					    + form->form.virtual_width
+					    + 2 * (*childP)->core.border_width),
+				fw->form.old_width, fw->core.width,
+				form->form.right)
+		 - (x + 2 * (*childP)->core.border_width));
 
-	    form->form.virtual_height =
-		TransformCoord((Position) ((*childP)->core.y
-					   + form->form.virtual_height
-					   + 2 * (*childP)->core.border_width),
-			       fw->form.old_height, fw->core.height,
-			       form->form.bottom)
-		- (y + 2 * (*childP)->core.border_width);
+	    form->form.virtual_height = (short)
+		(TransformCoord((Position) ((*childP)->core.y
+					    + form->form.virtual_height
+					    + 2 * (*childP)->core.border_width),
+				fw->form.old_height, fw->core.height,
+				form->form.bottom)
+		 - (y + 2 * (*childP)->core.border_width));
 
-	    width = ((Dimension)
-		     (form->form.virtual_width < 1) ? 1 : form->form.virtual_width);
-	    height = ((Dimension)
-		      (form->form.virtual_height < 1) ? 1 : form->form.virtual_height);
+	    width = (Dimension)
+		((form->form.virtual_width < 1) ? 1 : form->form.virtual_width);
+	    height = (Dimension)
+		((form->form.virtual_height < 1) ? 1 : form->form.virtual_height);
 
 	    XtConfigureWidget(*childP, x, y, (Dimension) width, (Dimension) height,
 			      (*childP)->core.border_width);
@@ -819,7 +819,7 @@ PreferredGeometry(
     reply->height = w->form.preferred_height;
     reply->request_mode = CWWidth | CWHeight;
     if ((request->request_mode & (CWWidth | CWHeight)) == (CWWidth |
-	CWHeight) &&
+							   CWHeight) &&
 	(request->width == reply->width) && (request->height == reply->height))
 	return XtGeometryYes;
     else if ((reply->width == w->core.width) && (reply->height == w->core.height))

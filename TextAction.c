@@ -1,5 +1,5 @@
 /*
- * $XTermId: TextAction.c,v 1.8 2025/01/19 14:28:15 tom Exp $
+ * $XTermId: TextAction.c,v 1.9 2025/12/16 00:15:06 tom Exp $
  * $Xorg: TextAction.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
@@ -1135,7 +1135,7 @@ InsertNewLineAndBackupInternal(
 	for (count = 0; count < ctx->text.mult; count++)
 	    wptr[count] = _Xaw_atowc(XawLF);
     } else {
-	text.ptr = XtMalloc(sizeof(char) * (size_t) ctx->text.mult);
+	text.ptr = XtMalloc((Cardinal) (sizeof(char) * (size_t) ctx->text.mult));
 	for (count = 0; count < ctx->text.mult; count++)
 	    text.ptr[count] = XawLF;
     }
@@ -1217,7 +1217,7 @@ InsertNewLineAndIndent(
     if (text.format == XawFmtWide) {
 	wchar_t *ptr;
 	text.ptr = XtMalloc((Cardinal) ((2 + wcslen((const wchar_t *)
-					line_to_ip)) * sizeof(wchar_t)));
+						    line_to_ip)) * sizeof(wchar_t)));
 
 	ptr = (wchar_t *) text.ptr;
 	ptr[0] = _Xaw_atowc(XawLF);
@@ -1577,8 +1577,9 @@ InsertChar(
 	}
 
     } else {			/* == XawFmt8Bit */
-	text.ptr = ptr = XtMalloc(sizeof(char) * (size_t) text.length *
-				  (size_t) ctx->text.mult);
+	text.ptr = ptr = XtMalloc((Cardinal) (sizeof(char) *
+					        (size_t) text.length *
+					        (size_t) ctx->text.mult));
 	for (count = 0; count < ctx->text.mult; count++) {
 	    strncpy(ptr, strbuf, (size_t) text.length);
 	    ptr += text.length;
@@ -1741,7 +1742,7 @@ InsertString(
 
 	    temp_len = text.length;	/* _XawTextWCToMB's 3rd arg is in_out */
 	    if (_XawTextWCToMB(XtDisplay(w), (wchar_t *) text.ptr,
-		&temp_len) == NULL) {
+			       &temp_len) == NULL) {
 		XtAppWarningMsg(app_con,
 				"insertString", "textAction", "XawError",
 				"insert-string()'s parameter contents not legal in this locale.",

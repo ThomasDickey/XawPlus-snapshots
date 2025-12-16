@@ -1,9 +1,9 @@
 Summary: XawPlus widget set development package
 %global AppProgram XawPlus
 %global AppVersion 3.1.0
-%global AppPatched 20250120
+%global AppPatched 20251215
 %global ActualProg c%{AppProgram}
-# $XTermId: XawPlus.spec,v 1.7 2025/01/19 11:41:44 tom Exp $
+# $XTermId: XawPlus.spec,v 1.8 2025/12/15 09:19:00 tom Exp $
 Name: %{AppProgram}
 Version: %{AppVersion}
 Release: %{AppPatched}
@@ -62,6 +62,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/lib%{AppProgram}.la
 
 %changelog
 # each patch should add its ChangeLog entries here
+
+* Mon Dec 15 2025 Thomas E. Dickey
+- testing XawPlus 3.1.0-20251215
 
 * Fri Jan 02 2015 Thomas Dickey
 - initial version

@@ -1,4 +1,4 @@
-dnl $XTermId: configure.in,v 1.9 2025/01/19 20:48:59 tom Exp $
+dnl $XTermId: configure.in,v 1.11 2025/12/15 21:30:34 tom Exp $
 dnl
 dnl -----------------------------------------------------------------------------
 dnl this file is part of XawPlus
@@ -36,7 +36,7 @@ dnl
 AC_PREREQ(2.52.20121002)
 AC_INIT
 AC_CONFIG_SRCDIR([XawPlusLogo.xpm])
-AC_CONFIG_HEADER(config.h:config_h.in)
+AC_CONFIG_HEADERS([config.h:config_h.in])
 CF_CHECK_CACHE
 
 CF_WITH_SYSTYPE
@@ -55,6 +55,8 @@ CF_MAKEFLAGS
 
 ###	checks for compiler characteristics
 CF_LIB_PREFIX
+
+AC_CHECK_DECL(exit)
 CF_XOPEN_SOURCE
 
 CF_X_TOOLKIT
@@ -110,8 +112,6 @@ then
 fi
 fi
 
-AC_SUBST(EXTRA_CFLAGS)
-
 CF_MAKE_TAGS
 
 CF_ENABLE_RPATH
@@ -122,8 +122,8 @@ CF_DISABLE_RPATH_HACK
 CF__DEFINE_SHLIB_VARS
 
 ###	output xtermcfg.h, etc
-AC_OUTPUT(
-	makefile,[
+AC_CONFIG_FILES([makefile])dnl
+AC_CONFIG_COMMANDS([default],[
 CF__ADD_SHLIB_RULES(
 	makefile,
 	$LIB_MODEL,
@@ -131,4 +131,6 @@ CF__ADD_SHLIB_RULES(
 	[\${LIBS} \${LDFLAGS}])
 ],[
 CF__INIT_SHLIB_RULES
-],[cat])
+])
+AC_SETUP_DEFS([cat])dnl
+AC_OUTPUT

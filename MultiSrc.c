@@ -1,5 +1,5 @@
 /*
- * $XTermId: MultiSrc.c,v 1.14 2025/01/19 21:24:09 tom Exp $
+ * $XTermId: MultiSrc.c,v 1.15 2025/12/16 00:27:04 tom Exp $
  * $Xorg: MultiSrc.c,v 1.4 2001/02/09 02:03:44 xorgcvs Exp $
  */
 
@@ -379,8 +379,9 @@ ReplaceText(
 	    if (src->multi_src.use_string_in_place &&
 		((src->multi_src.length - (endPos - startPos)) <
 		 (src->multi_src.piece_size - 1)))
-		start_piece->text[src->multi_src.length - (endPos -
-		    startPos)] = (wchar_t) 0;
+		start_piece->text[
+				     src->multi_src.length - (endPos - startPos)
+		    ] = (wchar_t) 0;
 	}
     }
 
@@ -421,7 +422,7 @@ ReplaceText(
 	    }
 
 	    fill = Min((int) (src->multi_src.piece_size -
-		       start_piece->used), length);
+			      start_piece->used), length);
 
 	    ptr = start_piece->text + (startPos - start_first);
 	    MyWStrncpy(ptr + fill, ptr,
@@ -1055,7 +1056,7 @@ InitStringOrFile(
 		    MultiSrcObject src,
 		    Boolean newString)
 {
-    char *open_mode;
+    const char *open_mode;
     FILE *file;
     char fileName[TMPSIZ];
     Display *d = XtDisplayOfObject((Widget) src);

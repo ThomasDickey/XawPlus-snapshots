@@ -1,9 +1,9 @@
 /*
- * $XTermId: LocPixmap.c,v 1.8 2024/04/29 00:00:19 tom Exp $
+ * $XTermId: LocPixmap.c,v 1.10 2025/12/15 21:46:00 tom Exp $
  */
 
 /*
- * Copyright 2022,2024  Thomas E. Dickey
+ * Copyright 2022-2024,2025  Thomas E. Dickey
  *
  * I hacked this up from LocBitmap.c.  Since they (MIT X Consortium) did
  * most of the work and I only hacked it a little bit, I'm including
@@ -118,11 +118,10 @@ ExtractXPMColorOverrides(
 {
     XpmColorSymbol *colorsymbols = NULL;
     char *s;			/* string scanning pointer */
-    int asize;			/* allocated size for colorsymbols */
+    size_t asize;		/* allocated size for colorsymbols */
 
     asize = 4;			/* allocate 4 at first, expand as necessary */
-    colorsymbols = (XpmColorSymbol *) malloc(sizeof(XpmColorSymbol) *
-					     (size_t) asize);
+    colorsymbols = (XpmColorSymbol *) malloc(sizeof(XpmColorSymbol) * asize);
 
     *numsymbols = 0;		/* how many color replacements have we read */
 
@@ -133,7 +132,7 @@ ExtractXPMColorOverrides(
     for (s = string; *s && !isspace(*s); s++) ;
     if (*s) {
 	char *p;		/* placeholder */
-	int len;		/* length of color or symbol name */
+	size_t len;		/* length of color or symbol name */
 
 	*s = '\0';		/* filename is now separated from the rest of the string */
 	s++;
@@ -146,7 +145,7 @@ ExtractXPMColorOverrides(
 
 	    p = s;		/* stash the beginning of the symbol */
 	    for (; *s && !isspace(*s); s++) ;	/* scan past symbol */
-	    len = (int) (s - p);	/* store length */
+	    len = (size_t) (s - p);	/* store length */
 	    for (; *s && isspace(*s); s++) ;	/* skip whitespace between symbol and color name */
 
 	    if (*s == '\0') {
@@ -157,11 +156,10 @@ ExtractXPMColorOverrides(
 		break;
 	    }
 
-	    if (*numsymbols >= asize) {
+	    if (*numsymbols >= (int) asize) {
 		colorsymbols = (XpmColorSymbol *) realloc(colorsymbols,
 							  sizeof(XpmColorSymbol)
-							  * (size_t) (asize
-								      *= 2));
+							  * (asize *= 2));
 		if (colorsymbols == NULL) {
 		    fprintf(stderr,
 			    "ERROR: ExtractXPMColorOverrides: Out of space for colorsymbols table (%s)\n", string);
@@ -170,18 +168,17 @@ ExtractXPMColorOverrides(
 	    }
 	    /* store symbol name */
 
-	    colorsymbols[*numsymbols].name = (char *) malloc((size_t) (len + 1));
-	    strncpy(colorsymbols[*numsymbols].name, p, (size_t) len);
+	    colorsymbols[*numsymbols].name = (char *) malloc(len + 1);
+	    memcpy(colorsymbols[*numsymbols].name, p, len);
 	    colorsymbols[*numsymbols].name[len] = '\0';
 
 	    p = s;		/* we are at the beginning of the replacement color name */
 	    for (; *s && !isspace(*s); s++) ;	/* scan to the end of the color name */
-	    len = (int) (s - p);
+	    len = (size_t) (s - p);
 
 	    /* store the color name */
-	    colorsymbols[*numsymbols].value = (char *) malloc((size_t) (len
-									+ 1));
-	    strncpy(colorsymbols[*numsymbols].value, p, (size_t) len);
+	    colorsymbols[*numsymbols].value = (char *) malloc(len + 1);
+	    memcpy(colorsymbols[*numsymbols].value, p, len);
 	    colorsymbols[*numsymbols].value[len] = '\0';
 
 	    (*numsymbols)++;	/* one more replacement in the array */

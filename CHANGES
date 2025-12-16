@@ -1,3 +1,43 @@
+2025-12-15  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* Command.c, Form.c, Label.c, StrToPmap.c, AsciiSrc.c, MultiSrc.c,
+	  TextPop.c, Text.c, TextAction.c:
+	gcc-warnings
+
+	* LocPixmap.c: copyright-date
+
+	* LocPixmap.c: workaround for bogus compiler warning
+
+	* configure: regen
+
+	* configure.in:
+	add checks for standard C headers, to make the compiler warnings work as expected
+
+	* VERSION, package/XawPlus.spec, package/debian/changelog: bump
+
+	* configure: regen
+
+	* configure.in:
+	use changes suggested by autoheader, with explicit AC_SETUP_DEFS rather than
+	via the extension of AC_OUTPUT
+
+	* aclocal.m4: substitute AC_TRY_LINK to AC_LINK_IFELSE
+	substitute AC_TRY_COMPILE to AC_COMPILE_IFELSE
+
+	* configure: regen
+
+	* aclocal.m4: resync with my-autoconf
+	This includes several recent changes via "byacc" for cross-compatibility,
+	e.g., using AC_LINK_IFELSE rather than AC_LINK
+
+2025-07-09  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* config.guess, config.sub: update to 2025-07-10
+
+2025-06-08  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* install-sh: fix license
+
 2025-01-19  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/debian/rules:
@@ -12,8 +52,17 @@
 
 	* package/debian/rules: use versioned symbols
 
-	* XawIm.c, XawI18n.c, Text.c, Sme.c, MultiSrc.c, AsciiSrc.c:
-	gcc warnings
+	* XawIm.c: copyright-date
+
+	* XawIm.c: gcc warnings
+
+	* XawI18n.c: copyright-date
+
+	* XawI18n.c, Text.c: gcc warnings
+
+	* Sme.c: copyright-date
+
+	* Sme.c, MultiSrc.c, AsciiSrc.c: gcc warnings
 
 	* Scrollbar.c: fix a type-mismatch warning
 
