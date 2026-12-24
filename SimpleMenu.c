@@ -1,10 +1,10 @@
 /*
- * $XTermId: SimpleMenu.c,v 1.9 2024/04/28 23:51:14 tom Exp $
+ * $XTermId: SimpleMenu.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: SimpleMenu.c,v 1.4 2001/02/09 02:03:45 xorgcvs Exp $
  */
 
 /*
-Copyright 2015-2022,2024  Thomas E. Dickey
+Copyright 2015-2024,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -699,9 +699,6 @@ PositionMenuAction(
     Widget menu;
     XPoint loc;
     char error_buf[BUFSIZ];
-    char *ebp;
-    int len;
-    char *fmt = "Xaw SimpleMenuWidget: could not find menu named: \"%s\"";
 
     if (*num_params != 1) {
 	XtAppWarning(XtWidgetToApplicationContext(w),
@@ -711,6 +708,10 @@ PositionMenuAction(
     }
 
     if ((menu = FindMenu(w, params[0])) == NULL) {
+	const char *fmt = "Xaw SimpleMenuWidget: could not find menu named: \"%s\"";
+	char *ebp;
+	int len;
+
 	if ((size_t) (len = (int) (strlen(fmt) + strlen(params[0]))) <
 	    sizeof error_buf)
 	    ebp = error_buf;
@@ -1143,11 +1144,10 @@ MoveMenu(Widget w, Position x, Position y)
     SimpleMenuWidget smw = (SimpleMenuWidget) w;
 
     if (smw->simple_menu.menu_on_screen) {
-	int width = w->core.width + 2 * w->core.border_width;
-	int height = w->core.height + 2 * w->core.border_width;
-
 	if (x >= 0) {
 	    int scr_width = WidthOfScreen(XtScreen(w));
+	    int width = w->core.width + 2 * w->core.border_width;
+
 	    if (x + width > scr_width)
 		x = (Position) (scr_width - width);
 	}
@@ -1156,6 +1156,8 @@ MoveMenu(Widget w, Position x, Position y)
 
 	if (y >= 0) {
 	    int scr_height = HeightOfScreen(XtScreen(w));
+	    int height = w->core.height + 2 * w->core.border_width;
+
 	    if (y + height > scr_height)
 		y = (Position) (scr_height - height);
 	}
@@ -1266,7 +1268,6 @@ static Dimension
 GetMenuHeight(Widget w)
 {
     SimpleMenuWidget smw = (SimpleMenuWidget) w;
-    SmeObject *entry;
     Dimension height;
 
     if (smw->simple_menu.menu_height)
@@ -1275,6 +1276,8 @@ GetMenuHeight(Widget w)
     height = smw->simple_menu.top_margin + smw->simple_menu.bottom_margin;
 
     if (smw->simple_menu.row_height == 0) {
+	SmeObject *entry;
+
 	ForAllChildren(smw, entry)
 	    if (XtIsManaged((Widget) *entry))
 	    height += (*entry)->rectangle.height;

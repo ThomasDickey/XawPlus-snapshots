@@ -1,16 +1,16 @@
 /*
- * $XTermId: Vendor.c,v 1.10 2025/01/19 14:25:28 tom Exp $
+ * $XTermId: Vendor.c,v 1.11 2026/12/24 01:03:06 tom Exp $
  * $Xorg: Vendor.c,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /***********************************************************
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
 documentation for any purpose is hereby granted without fee, provided that
-the above copyright notice appear in all copies and that both that
+the above copyright notice appears in all copies and that both the
 copyright notice and this permission notice appear in supporting
 documentation.
 
@@ -97,7 +97,8 @@ static void Realize(Widget wid, Mask * vmask, XSetWindowAttributes * attr);
 static void ChangeManaged(Widget wid);
 static XtGeometryResult GeometryManager(Widget wid, XtWidgetGeometry *
 					request, XtWidgetGeometry * reply);
-void XawVendorShellExtResize(Widget w);
+extern void XawVendorShellExtResize(Widget w);
+extern void XawVendorStructureNotifyHandler(Widget, XtPointer, XEvent *, Boolean *);
 /* *INDENT-OFF* */
 static CompositeClassExtensionRec vendorCompositeExt = {
     /* next_extension     */	NULL,
@@ -407,6 +408,13 @@ XawVendorShellExtResize(Widget w)
 			   childwid->core.border_width);
 	}
     }
+}
+
+void
+XawVendorStructureNotifyHandler(Widget w, XtPointer closure _X_UNUSED, XEvent *event _X_UNUSED,
+				Boolean *continue_to_dispatch _X_UNUSED)
+{
+    XawVendorShellExtResize(w);
 }
 
 /*ARGSUSED*/

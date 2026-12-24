@@ -1,9 +1,9 @@
 /*
- * $XTermId: Tree.c,v 1.9 2025/01/19 14:28:15 tom Exp $
+ * $XTermId: Tree.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Tree.c,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  *
 
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1990, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -196,9 +196,6 @@ initialize_dimensions(
 			 int *sizep,
 			 int n)
 {
-    int i;
-    Dimension *l;
-
     if (!*listp) {
 	*listp = (Dimension *) XtCalloc((unsigned int) n,
 					(unsigned int) sizeof(Dimension));
@@ -206,6 +203,9 @@ initialize_dimensions(
 	return;
     }
     if (n > *sizep) {
+	int i;
+	Dimension *l;
+
 	*listp = (Dimension *) XtRealloc((char *) *listp,
 					 (unsigned int) ((size_t) n * sizeof(Dimension)));
 	if (!*listp) {
@@ -824,9 +824,9 @@ set_positions(
 		 Widget w,
 		 int level)
 {
-    int i;
 
     if (w) {
+	int i;
 	TreeConstraints tc = TREE_CONSTRAINT(w);
 
 	if (level > 0) {
@@ -868,7 +868,6 @@ arrange_subtree(
 		   Position y)
 {
     TreeConstraints tc = TREE_CONSTRAINT(w);	/* info attached to all kids */
-    TreeConstraints firstcc, lastcc;
     int i;
     int newx, newy;
     Bool horiz = IsHorizontal(tree);
@@ -942,8 +941,8 @@ arrange_subtree(
      */
     if (relayout) {
 	Position adjusted;
-	firstcc = TREE_CONSTRAINT(tc->tree.children[0]);
-	lastcc = TREE_CONSTRAINT(child);
+	TreeConstraints firstcc = TREE_CONSTRAINT(tc->tree.children[0]);
+	TreeConstraints lastcc = TREE_CONSTRAINT(child);
 
 	/* Adjustments are disallowed if they result in a position above
 	 * or to the left of the originally requested position, because

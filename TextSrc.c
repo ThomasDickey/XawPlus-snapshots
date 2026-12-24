@@ -1,11 +1,11 @@
 /*
- * $XTermId: TextSrc.c,v 1.9 2024/04/28 23:41:00 tom Exp $
+ * $XTermId: TextSrc.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: TextSrc.c,v 1.5 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2015-2022,2024  Thomas E. Dickey
+Copyright 2015-2024,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -587,7 +587,7 @@ _XawTextWCToMB(
 wchar_t *
 _XawTextMBToWC(
 		  Display *d,
-		  char *str,
+		  const char *str,
 		  int *len_in_out)
 {
     if (*len_in_out != 0) {

@@ -44,7 +44,7 @@ test_menu.o:	test_menu.c
 		$(CC) $(FLAGS) $(INC_PATH) -c test_menu.c
 
 
-# --- Clean up 
+# --- Clean up
 
 clean:
 		rm -f *.o $(PROGS)

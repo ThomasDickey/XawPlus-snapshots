@@ -1,15 +1,15 @@
 /*
- * $XTermId: MultiSink.c,v 1.11 2024/04/28 23:58:45 tom Exp $
+ * $XTermId: MultiSink.c,v 1.15 2026/12/23 20:41:30 tom Exp $
  * $Xorg: MultiSink.c,v 1.4 2001/02/09 02:03:44 xorgcvs Exp $
  */
 
 /*
- * Copyright 2022,2024  Thomas E. Dickey
+ * Copyright 2022-2024,2026  Thomas E. Dickey
  * Copyright 1991 by OMRON Corporation
  *
  * Permission to use, copy, modify, distribute, and sell this software and its
  * documentation for any purpose is hereby granted without fee, provided that
- * the above copyright notice appear in all copies and that both that
+ * the above copyright notice appears in all copies and that both that
  * copyright notice and this permission notice appear in supporting
  * documentation, and that the name of OMRON not be used in advertising
  * or publicity pertaining to distribution of the software without specific,
@@ -22,7 +22,7 @@
  * EVENT SHALL OMRON BE LIABLE FOR ANY SPECIAL, INDIRECT OR
  * CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
  * DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
- * TORTUOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+ * TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
  * PERFORMANCE OF THIS SOFTWARE.
  *
  *      Author: Li Yuhong	 OMRON Corporation
@@ -184,15 +184,17 @@ CharWidth(
 	     int x,
 	     wchar_t c)
 {
-    int i, width;
+    int width;
     MultiSinkObject sink = (MultiSinkObject) w;
     XFontSet fontset = sink->multi_sink.fontset;
-    Position *tab;
 
     if (c == _Xaw_atowc(XawLF))
 	return (0);
 
     if (c == _Xaw_atowc(XawTAB)) {
+	int i;
+	Position *tab;
+
 	/* Adjust for Left Margin. */
 	x -= ((TextWidget) XtParent(w))->text.margin.left;
 
@@ -432,7 +434,6 @@ FindDistance(
     Widget source = XawTextGetSource(XtParent(w));
 
     XawTextPosition index, lastPos;
-    wchar_t c;
     XFontSetExtents *ext = XExtentsOfFontSet(sink->multi_sink.fontset);
     XawTextBlock blk;
 
@@ -440,7 +441,10 @@ FindDistance(
     lastPos = GETLASTPOS;
     XawTextSourceRead(source, fromPos, &blk, (int) (toPos - fromPos));
     *resWidth = 0;
+
     for (index = fromPos; index != toPos && index < lastPos; index++) {
+	wchar_t c;
+
 	if (index - blk.firstPos >= blk.length)
 	    XawTextSourceRead(source, index, &blk, (int) (toPos - fromPos));
 	c = ((wchar_t *) blk.ptr)[index - blk.firstPos];
@@ -456,21 +460,21 @@ FindDistance(
 
 static void
 FindPosition(
-		Widget w,
-		XawTextPosition fromPos,	/* Starting position. */
-		int fromx,	/* Horizontal location of starting position. */
-		int width,	/* Desired width. */
-		int stopAtWordBreak,	/* Whether the resulting position should be at
-					   a word break. */
-		XawTextPosition * resPos,	/* Resulting position. */
-		int *resWidth,	/* Actual width used. */
-		int *resHeight)	/* Height required. */
+	Widget w,
+	XawTextPosition fromPos, /* Starting position. */
+	int fromx,		/* Horizontal location of starting position. */
+	int width,		/* Desired width. */
+	int stopAtWordBreak,	/* Whether the resulting position should be at
+				   a word break. */
+	XawTextPosition * resPos, /* Resulting position. */
+	int *resWidth,		/* Actual width used. */
+	int *resHeight)		/* Height required. */
 {
     MultiSinkObject sink = (MultiSinkObject) w;
     Widget source = XawTextGetSource(XtParent(w));
 
     XawTextPosition lastPos, index, whiteSpacePosition = 0;
-    int lastWidth, whiteSpaceWidth = 0;
+    int lastWidth = 0, whiteSpaceWidth = 0;
     Boolean whiteSpaceSeen;
     wchar_t c;
     XFontSetExtents *ext = XExtentsOfFontSet(sink->multi_sink.fontset);
@@ -775,7 +779,7 @@ _XawMultiSinkPosToXY(
 			Position * y)
 {
     MultiSinkObject sink = (MultiSinkObject) ((TextWidget) w)->text.sink;
-    XFontSetExtents *ext = XExtentsOfFontSet(sink->multi_sink.fontset);
+    const XFontSetExtents *ext = XExtentsOfFontSet(sink->multi_sink.fontset);
 
     _XawTextPosToXY(w, pos, x, y);
     *y += (Position) abs(ext->max_logical_extent.y);

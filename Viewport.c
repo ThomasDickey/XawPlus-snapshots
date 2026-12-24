@@ -1,11 +1,11 @@
 /*
- * $XTermId: Viewport.c,v 1.12 2024/04/28 23:40:09 tom Exp $
+ * $XTermId: Viewport.c,v 1.14 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Viewport.c,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /***********************************************************
 
-Copyright 2015-2022,2024  Thomas E. Dickey
+Copyright 2015-2024,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -867,7 +867,7 @@ ThumbProc(
 {
     ViewportWidget w = (ViewportWidget) closure;
     Widget child = w->viewport.child;
-    float *percent = (float *) call_data;
+    const float *percent = (float *) call_data;
     Position x, y;
 
     if (child == NULL)

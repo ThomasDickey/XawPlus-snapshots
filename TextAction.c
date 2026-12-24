@@ -1,11 +1,11 @@
 /*
- * $XTermId: TextAction.c,v 1.9 2025/12/16 00:15:06 tom Exp $
+ * $XTermId: TextAction.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: TextAction.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -658,7 +658,7 @@ ConvertSelection(
     XawTextEditType edit_mode;
     Arg args[1];
     XawTextSelectionSalt *salt = NULL;
-    XawTextSelection *s;
+    const XawTextSelection *s;
 
     if (*target == XA_TARGETS(d)) {
 	Atom *targetP, *std_targets;
@@ -827,13 +827,13 @@ LoseSelection(
 		 Atom *selection)
 {
     TextWidget ctx = (TextWidget) w;
-    Atom *atomP;
     int i;
     XawTextSelectionSalt *salt, *prevSalt, *nextSalt;
 
     prevSalt = NULL;
     for (salt = ctx->text.salt2; salt; salt = nextSalt) {
-	atomP = salt->s.selections;
+	Atom *atomP = salt->s.selections;
+
 	nextSalt = salt->next;
 	for (i = 0; i < salt->s.atom_count; i++, atomP++)
 	    if (*selection == *atomP)
@@ -1871,15 +1871,16 @@ StripOutOldCRs(
     Widget src = ctx->text.source;
     XawTextBlock text;
     char *buf;
-    static wchar_t wc_two_spaces[3];
 
     /* Initialize our TextBlock with two spaces. */
 
     text.firstPos = 0;
     text.format = (unsigned long) _XawTextFormat(ctx);
-    if (text.format == XawFmt8Bit)
+    if (text.format == XawFmt8Bit) {
 	text.ptr = "  ";
-    else {
+    } else {
+	static wchar_t wc_two_spaces[3];
+
 	wc_two_spaces[0] = _Xaw_atowc(XawSP);
 	wc_two_spaces[1] = _Xaw_atowc(XawSP);
 	wc_two_spaces[2] = 0;
@@ -1964,17 +1965,17 @@ InsertNewCRs(
 {
     XawTextPosition startPos, endPos, space, eol;
     XawTextBlock text;
-    int i, width, height, len;
-    char *buf;
-    static wchar_t wide_CR[2];
+    int i, width, height;
 
     text.firstPos = 0;
     text.length = 1;
     text.format = (unsigned long) _XawTextFormat(ctx);
 
-    if (text.format == XawFmt8Bit)
+    if (text.format == XawFmt8Bit) {
 	text.ptr = "\n";
-    else {
+    } else {
+	static wchar_t wide_CR[2];
+
 	wide_CR[0] = _Xaw_atowc(XawLF);
 	wide_CR[1] = 0;
 	text.ptr = (char *) wide_CR;
@@ -1983,6 +1984,9 @@ InsertNewCRs(
     startPos = from;
     /* CONSTCOND */
     while (TRUE) {
+	int len;
+	char *buf;
+
 	XawTextSinkFindPosition(ctx->text.sink, startPos,
 				(int) ctx->text.margin.left,
 				(int) (ctx->core.width - HMargins(ctx)),

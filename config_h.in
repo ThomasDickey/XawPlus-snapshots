@@ -1,8 +1,8 @@
-/* 
+/*
  * config_h.in is a template file used by configure to produce config.h.
- * config_h is then transformed (by config.status) into the header file 
+ * config_h is then transformed (by config.status) into the header file
  * config.h.
- * $Id: config_h.in,v 1.1 2015/01/02 19:03:10 tom Exp $
+ * $Id: config_h.in,v 1.2 2026/12/23 20:23:00 tom Exp $
  */
 
 @DEFS@

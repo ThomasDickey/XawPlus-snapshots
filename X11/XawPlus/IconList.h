@@ -1,5 +1,5 @@
 /*
- * $XTermId: IconList.h,v 1.3 2025/01/19 15:20:11 tom Exp $
+ * $XTermId: IconList.h,v 1.6 2026/12/23 22:20:28 tom Exp $
  */
 
 /* This is the replacement for the old IconList header file.
@@ -9,10 +9,10 @@
  * If you try create an IconList widget as in XawPlus 2.x in fact
  * a compatible List widget will be created.
  *
- * Copyright 2022,2025  Thomas E. Dickey
- * Copyright (c) Roland Krause 2002, roland_krause@freenet.de
+ * Copyright 2022-2025,2026  Thomas E. Dickey
+ * Copyright 2002 Roland Krause
  *
- * This module is free software; you can redistribute it and/or modify
+ * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
@@ -23,8 +23,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 
 #ifndef _XawIconList_h

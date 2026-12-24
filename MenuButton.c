@@ -1,10 +1,10 @@
 /*
- * $XTermId: MenuButton.c,v 1.7 2024/04/28 23:57:51 tom Exp $
+ * $XTermId: MenuButton.c,v 1.10 2026/12/23 21:09:08 tom Exp $
  * $Xorg: MenuButton.c,v 1.4 2001/02/09 02:03:44 xorgcvs Exp $
  */
 
 /*
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -173,6 +173,7 @@ PopupMenu(
     Position button_x, button_y;
 
     temp = w;
+    menu = NULL;
     while (temp != NULL) {
 	menu = XtNameToWidget(temp, mbw->menu_button.menu_name);
 	if (menu == NULL)
@@ -185,7 +186,7 @@ PopupMenu(
 	char error_buf[BUFSIZ];
 	char *errorp;
 	int len;
-	char *fmt = "MenuButton: Could not find menu widget named %s.";
+	const char *fmt = "MenuButton: Could not find menu widget named %s.";
 
 	if ((size_t) (len = (int) (strlen(fmt) +
 	    strlen(mbw->menu_button.menu_name))) < sizeof error_buf)

@@ -1,11 +1,11 @@
 /*
- * $XTermId: StripChart.c,v 1.7 2024/04/28 23:48:24 tom Exp $
+ * $XTermId: StripChart.c,v 1.9 2026/12/23 20:41:30 tom Exp $
  * $Xorg: StripChart.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
 /***********************************************************
 
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -334,7 +334,6 @@ repaint_window(
 		  int left,
 		  int width)
 {
-    int i, j;
     int next = w->strip_chart.interval;
     int scale = w->strip_chart.scale;
     int scalewidth = 0;
@@ -362,6 +361,7 @@ repaint_window(
     if (XtIsRealized((Widget) w)) {
 	Display *dpy = XtDisplay(w);
 	Window win = XtWindow(w);
+	int i;
 
 	width += left - 1;
 	if (!scalewidth)
@@ -384,7 +384,7 @@ repaint_window(
 
 	/* Draw graph reference lines */
 	for (i = 1; i < w->strip_chart.scale; i++) {
-	    j = i * ((int) w->core.height / w->strip_chart.scale);
+	    int j = i * ((int) w->core.height / w->strip_chart.scale);
 	    XDrawLine(dpy, win, w->strip_chart.hiGC, left, j, scalewidth, j);
 	}
     }

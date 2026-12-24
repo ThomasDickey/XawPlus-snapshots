@@ -1,4 +1,4 @@
 version=3
 
-opts=passive ftp://invisible-island.net/XawPlus/XawPlus-([\d.]+)\.tgz \
+opts=passive https://invisible-island.net/archives/XawPlus/XawPlus-([\d.]+)\.tgz \
  debian  uupdate

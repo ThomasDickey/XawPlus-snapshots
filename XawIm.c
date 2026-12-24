@@ -1,15 +1,15 @@
 /*
- * $XTermId: XawIm.c,v 1.15 2025/01/19 21:37:28 tom Exp $
+ * $XTermId: XawIm.c,v 1.20 2026/12/24 00:56:52 tom Exp $
  * $Xorg: XawIm.c,v 1.6 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /*
- * Copyright 2022-2024,2025  Thomas E. Dickey
+ * Copyright 2022-2025,2026  Thomas E. Dickey
  * Copyright 1991 by OMRON Corporation
  *
  * Permission to use, copy, modify, distribute, and sell this software and its
  * documentation for any purpose is hereby granted without fee, provided that
- * the above copyright notice appear in all copies and that both that
+ * the above copyright notice appears in all copies and that both that
  * copyright notice and this permission notice appear in supporting
  * documentation, and that the name of OMRON not be used in advertising or
  * publicity pertaining to distribution of the software without specific,
@@ -21,7 +21,7 @@
  * ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL
  * OMRON BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR
  * ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
- * WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTUOUS ACTION,
+ * WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
  * ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
  * SOFTWARE.
  *
@@ -105,6 +105,9 @@ This file contains modifications for XawPlus, Roland Krause 2000
  * Forward reference prototypes
  *
  *****************************************************/
+
+extern void XawVendorShellExtResize(Widget);
+extern void XawVendorStructureNotifyHandler(Widget, XtPointer, XEvent *, Boolean *);
 
 static XawIcTableList CurrentSharedIcTable(XawVendorShellExtPart * /* ve */ );
 
@@ -240,12 +243,10 @@ ConfigureCB(Widget w,
 	    XEvent *event,
 	    Boolean *continue_to_dispatch GCC_UNUSED)
 {
-    XawIcTableList p;
     XawVendorShellExtPart *ve;
     VendorShellWidget vw;
     XVaNestedList pe_attr;
     XRectangle pe_area;
-    XawTextMargin *margin;
 
     if (event->type != ConfigureNotify)
 	return;
@@ -254,6 +255,9 @@ ConfigureCB(Widget w,
 	return;
 
     if ((ve = GetExtPart(vw)) != NULL) {
+	XawIcTableList p;
+	const XawTextMargin *margin;
+
 	if (IsSharedIC(ve))
 	    return;
 	if ((ve->im.xim == NULL) ||
@@ -434,7 +438,9 @@ static void
 OpenIM(XawVendorShellExtPart * ve)
 {
     int i;
-    char *p, *s, *ns, *end, *pbuf, buf[32];
+    char *s, *ns, buf[32];
+    const char *p;
+    const char *end;
     XIM xim = NULL;
     XIMStyles *xim_styles;
     XIMStyle input_style = 0;
@@ -449,6 +455,7 @@ OpenIM(XawVendorShellExtPart * ve)
     } else {
 	/* no fragment can be longer than the whole string */
 	int len = (int) strlen(ve->im.input_method) + 5;
+	char *pbuf;
 
 	if ((size_t) len < sizeof buf)
 	    pbuf = buf;
@@ -464,7 +471,7 @@ OpenIM(XawVendorShellExtPart * ve)
 		s++;
 	    if (!*s)
 		break;
-	    if ((ns = end = strchr(s, ',')) == NULL)
+	    if ((end = ns = strchr(s, ',')) == NULL)
 		end = s + strlen(s);
 	    /* strip any trailing blanks */
 	    while (isspace(*end))
@@ -486,7 +493,7 @@ OpenIM(XawVendorShellExtPart * ve)
 	    XtFree(pbuf);
     }
     if (xim == NULL) {
-	if ((p = XSetLocaleModifiers("")) != NULL) {
+	if (XSetLocaleModifiers("") != NULL) {
 	    xim = XOpenIM(XtDisplay(ve->parent), NULL, NULL, NULL);
 	}
     }
@@ -508,7 +515,7 @@ OpenIM(XawVendorShellExtPart * ve)
 	    s++;
 	if (!*s)
 	    break;
-	if ((ns = end = strchr(s, ',')) == NULL)
+	if ((end = ns = strchr(s, ',')) == NULL)
 	    end = s + strlen(s);
 	while (isspace(*end))
 	    end--;
@@ -724,7 +731,7 @@ SizeNegotiation(XawIcTableList p,
 {
     XRectangle pe_area, st_area;
     XVaNestedList pe_attr = NULL, st_attr = NULL;
-    int ic_cnt = 0, pe_cnt = 0, st_cnt = 0;
+    int ic_cnt = 0;
     XRectangle *pe_area_needed = NULL, *st_area_needed = NULL;
     XPointer ic_a[5];
 
@@ -756,7 +763,7 @@ SizeNegotiation(XawIcTableList p,
 	    return;
 	}
 	pe_attr = st_attr = NULL;
-	ic_cnt = pe_cnt = st_cnt = 0;
+	ic_cnt = 0;
 	if (p->input_style & XIMStatusArea) {
 	    st_area.height = st_area_needed->height;
 	    st_area.x = 0;
@@ -815,7 +822,6 @@ CreateIC(Widget w,
     XPointer ic_a[20], pe_a[20], st_a[20];
     Dimension height = 0;
     int ic_cnt = 0, pe_cnt = 0, st_cnt = 0;
-    XawTextMargin *margin;
 
     if (!XtIsRealized(w))
 	return;
@@ -884,6 +890,7 @@ CreateIC(Widget w,
 	    st_cnt++;
 	}
     }
+
     if (p->input_style & XIMPreeditArea) {
 	pe_area.x = 0;
 	pe_area.y = (short) (ve->parent->core.height - height);
@@ -894,7 +901,10 @@ CreateIC(Widget w,
 	SetVaArg(&pe_a[pe_cnt], (XPointer) & pe_area);
 	pe_cnt++;
     }
+
     if (p->input_style & XIMPreeditPosition) {
+	const XawTextMargin *margin;
+
 	pe_area.x = 0;
 	pe_area.y = 0;
 	pe_area.width = w->core.width;
@@ -1046,7 +1056,7 @@ SetICValues(Widget w,
 	    st_cnt++;
 	    height = maxAscentOfFontSet(p->font_set)
 		+ maxDescentOfFontSet(p->font_set);
-	    height = SetVendorShellHeight(ve, (Dimension) height);
+	    SetVendorShellHeight(ve, (Dimension) height);
 	}
 	if (p->flg & CIFg) {
 	    SetVaArg(&pe_a[pe_cnt], (XPointer) XNForeground);
@@ -1197,14 +1207,14 @@ static void
 SetICFocus(Widget w,
 	   XawVendorShellExtPart * ve)
 {
-    XawIcTableList p, pp;
+    XawIcTableList p;
 
     if ((ve->im.xim == NULL) || ((p = GetIcTableShared(w, ve)) == NULL) ||
 	(p->xic == NULL))
 	return;
 
     if (IsSharedIC(ve)) {
-	pp = CurrentSharedIcTable(ve);
+	XawIcTableList pp = CurrentSharedIcTable(ve);
 	if (pp == NULL || pp->widget != w) {
 	    SharedICChangeFocusWindow(w, ve, p);
 	}
@@ -1361,11 +1371,13 @@ UnsetFocus(Widget inwidg)
 {
     XawVendorShellExtPart *ve;
     VendorShellWidget vw;
-    XawIcTableList p;
 
     if ((vw = SearchVendorShell(inwidg)) == NULL)
 	return;
+
     if ((ve = GetExtPart(vw)) != NULL) {
+	XawIcTableList p;
+
 	if ((p = GetIcTableShared(inwidg, ve)) == NULL)
 	    return;
 	if (p->flg & CIICFocus) {
@@ -1598,7 +1610,7 @@ _XawImRealize(Widget w)
 	return;
     if ((ve = GetExtPart((VendorShellWidget) w)) != NULL) {
 	XtAddEventHandler(w, (EventMask) StructureNotifyMask, FALSE,
-			  XawVendorShellExtResize, (XtPointer) NULL);
+			  XawVendorStructureNotifyHandler, (XtPointer) NULL);
 	AllCreateIC(ve);
     }
 }
@@ -1693,7 +1705,8 @@ _XawImWcLookupString(Widget inwidg,
     VendorShellWidget vw;
     XawIcTableList p;
     int i, ret;
-    char tmp_buf[64], *tmp_p;
+    char tmp_buf[64];
+    const char *tmp_p;
     wchar_t *buf_p;
 
     if ((vw = SearchVendorShell(inwidg)) && (ve = GetExtPart(vw)) &&
@@ -1724,11 +1737,10 @@ _XawImGetImAreaHeight(Widget w)
 void
 _XawImCallVendorShellExtResize(Widget w)
 {
-    XawVendorShellExtPart *ve;
     VendorShellWidget vw;
 
-    if ((vw = SearchVendorShell(w)) && (ve = GetExtPart(vw))) {
-	XawVendorShellExtResize((Widget) vw, NULL, NULL, NULL);
+    if ((vw = SearchVendorShell(w)) && GetExtPart(vw) != 0) {
+	XawVendorShellExtResize((Widget) vw);
     }
 }
 

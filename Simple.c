@@ -1,11 +1,11 @@
 /*
- * $XTermId: Simple.c,v 1.9 2024/04/28 23:51:58 tom Exp $
+ * $XTermId: Simple.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Simple.c,v 1.4 2001/02/09 02:03:45 xorgcvs Exp $
  */
 
 /**************************************************************************
 
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -312,7 +312,7 @@ ClassPartInitialize(WidgetClass class)
 	char buf[BUFSIZ];
 	char *bufp;
 	int len;
-	char *fmt = "%s Widget: The Simple Widget class method 'change_sensitive' is undefined.\n"
+	const char *fmt = "%s Widget: The Simple Widget class method 'change_sensitive' is undefined.\n"
 	"A function must be defined or inherited.";
 
 	if ((size_t) (len = (int) (strlen(fmt) +

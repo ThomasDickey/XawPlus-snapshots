@@ -1,17 +1,17 @@
 /*
- * $XTermId: MultiSrc.c,v 1.15 2025/12/16 00:27:04 tom Exp $
+ * $XTermId: MultiSrc.c,v 1.19 2026/12/23 20:52:01 tom Exp $
  * $Xorg: MultiSrc.c,v 1.4 2001/02/09 02:03:44 xorgcvs Exp $
  */
 
 /*
- * Copyright 2022-2024,2025  Thomas E. Dickey
+ * Copyright 2022-2025,2026  Thomas E. Dickey
  * Copyright 1991 by OMRON Corporation
  *
  * Permission to use, copy, modify, distribute, and sell this software and its
  * documentation for any purpose is hereby granted without fee, provided that
- * the above copyright notice appear in all copies and that both that
+ * the above copyright notice appears in all copies and that both that
  * copyright notice and this permission notice appear in supporting
- * documentation, and that the name OMRON not be used in
+ * documentation, and that the name of OMRON not be used in
  * advertising or publicity pertaining to distribution of the software without
  * specific, written prior permission.  OMRON makes no representations
  * about the suitability of this software for any purpose.  It is provided
@@ -22,7 +22,7 @@
  * EVENT SHALL OMRON BE LIABLE FOR ANY SPECIAL, INDIRECT OR
  * CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
  * DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
- * TORTUOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+ * TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
  * PERFORMANCE OF THIS SOFTWARE.
  *
  *      Authors: Chris Peterson MIT X Consortium
@@ -131,7 +131,7 @@ static void Destroy(Widget w);
 static void GetValuesHook(Widget w, ArgList args, Cardinal* num_args);
 static char * StorePiecesInString(MultiSrcObject src);
 static Boolean SetValues(Widget current, Widget request, Widget new, ArgList args, Cardinal* num_args);
-static Boolean WriteToFile(String string, String name);
+static Boolean WriteToFile(String string, _Xconst char * name);
 
 #define MyWStrncpy( t,s,wcnt ) (void) memmove( (t), (s), (wcnt)*sizeof(wchar_t))
 
@@ -276,7 +276,7 @@ ReadText(
 {
     MultiSrcObject src = (MultiSrcObject) w;
     XawTextPosition count, start = 0;
-    MultiPiece *piece = FindPiece(src, pos, &start);
+    const MultiPiece *piece = FindPiece(src, pos, &start);
 
     text->format = XawFmtWide;
     text->firstPos = (int) pos;
@@ -305,8 +305,7 @@ ReplaceText(
     MultiSrcObject src = (MultiSrcObject) w;
     MultiPiece *start_piece, *end_piece, *temp_piece;
     XawTextPosition start_first, end_first;
-    int length, firstPos;
-    wchar_t *wptr;
+    const wchar_t *wptr;
     Boolean local_artificial_block = False;
     XawTextBlock text;
 
@@ -391,6 +390,7 @@ ReplaceText(
     /* STEP 4: insert the new stuff */
 
     if (text.length != 0) {
+	int length, firstPos;
 
 	start_piece = FindPiece(src, startPos, &start_first);
 
@@ -483,7 +483,7 @@ Scan(
 {
     MultiSrcObject src = (MultiSrcObject) w;
     int inc;
-    MultiPiece *piece;
+    const MultiPiece *piece;
     XawTextPosition first;
     XawTextPosition first_eol_position = position;
     wchar_t *ptr;
@@ -607,10 +607,10 @@ Search(
     MultiSrcObject src = (MultiSrcObject) w;
     int inc, count = 0;
     wchar_t *ptr;
-    wchar_t *wtarget;
+    const wchar_t *wtarget;
     int wtarget_len;
     Display *d = XtDisplay(XtParent(w));
-    MultiPiece *piece;
+    const MultiPiece *piece;
     wchar_t *buf;
     XawTextPosition first;
 
@@ -717,7 +717,6 @@ SetValues(
     MultiSrcObject old_src = (MultiSrcObject) current;
     XtAppContext app_con = XtWidgetToApplicationContext(new);
     Boolean total_reset = FALSE, string_set = FALSE;
-    FILE *file;
     int i;
 
     if (old_src->multi_src.use_string_in_place !=
@@ -735,6 +734,8 @@ SetValues(
 	}
 
     if (string_set || (old_src->multi_src.type != src->multi_src.type)) {
+	FILE *file;
+
 	RemoveOldStringOrFile(old_src, string_set);
 	file = InitStringOrFile(src, string_set);
 
@@ -791,9 +792,10 @@ GetValuesHook(
 		 Cardinal *num_args)
 {
     MultiSrcObject src = (MultiSrcObject) w;
-    int i;
 
     if (src->multi_src.type == XawAsciiString) {
+	int i;
+
 	for (i = 0; (Cardinal) i < *num_args; i++)
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->multi_src.use_string_in_place) {
@@ -985,9 +987,7 @@ RemoveOldStringOrFile(
  */
 
 static Boolean
-WriteToFile(
-	       String string,
-	       String name)
+WriteToFile(String string, _Xconst char *name)
 {
     int fd;
 
@@ -1016,7 +1016,7 @@ StorePiecesInString(
     char *mb_string;
     int char_count = (int) src->multi_src.length;
     XawTextPosition first;
-    MultiPiece *piece;
+    const MultiPiece *piece;
 
     /* I believe the char_count + 1 and the NULL termination are unneeded! FS */
 
@@ -1057,7 +1057,6 @@ InitStringOrFile(
 		    Boolean newString)
 {
     const char *open_mode;
-    FILE *file;
     char fileName[TMPSIZ];
     Display *d = XtDisplayOfObject((Widget) src);
 
@@ -1145,6 +1144,8 @@ InitStringOrFile(
     }
 
     if (!src->multi_src.is_tempfile) {
+	FILE *file;
+
 	if ((file = fopen(src->multi_src.string, open_mode)) != NULL) {
 	    (void) fseek(file, (Off_t) 0, 2);
 	    src->multi_src.length = ftell(file);

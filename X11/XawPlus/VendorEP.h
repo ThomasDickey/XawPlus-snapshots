@@ -1,15 +1,15 @@
 /*
- * $XTermId: VendorEP.h,v 1.4 2022/12/13 01:01:00 tom Exp $
+ * $XTermId: VendorEP.h,v 1.7 2026/12/24 00:48:03 tom Exp $
  * $Xorg: VendorEP.h,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /**************************************************************************
- * Copyright 2022  Thomas E. Dickey
+ * Copyright 2022,2026  Thomas E. Dickey
  * Copyright 1991 by OMRON Corporation
  *
  * Permission to use, copy, modify, distribute, and sell this software and its
  * documentation for any purpose is hereby granted without fee, provided that
- * the above copyright notice appear in all copies and that both that
+ * the above copyright notice appears in all copies and that both that
  * copyright notice and this permission notice appear in supporting
  * documentation, and that the name of OMRON not be used in advertising or
  * publicity pertaining to distribution of the software without specific,
@@ -21,7 +21,7 @@
  * ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL
  * OMRON BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR
  * ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
- * WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTUOUS ACTION,
+ * WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
  * ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
  * SOFTWARE.
  *
@@ -82,12 +82,5 @@ typedef	struct XawVendorShellExtRec {
     ObjectPart	object;
     XawVendorShellExtPart	vendor_ext;
 } XawVendorShellExtRec, *XawVendorShellExtWidget;
-
-extern void XawVendorShellExtResize(
-    Widget		/* widget */,
-    XtPointer		/* closure */,
-    XEvent*		/* event */,
-    Boolean*		/* continue_to_dispatch */
-);
 
 #endif	/* _VendorEP_h */

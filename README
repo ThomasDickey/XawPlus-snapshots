@@ -23,7 +23,7 @@ http://people.freenet.de/kra/XawPlus.
 Pay attention to the corresponding license agreements (GPL or Open Group).
 In general it is permitted to modify and distribute the sources if the
 copyright notice remains in ALL sources. There is absolutely no warranty.
-The usage of this software is in your own resposibility. 
+The usage of this software is in your own resposibility.
 
 
  * History of changes for XawPlus:
@@ -106,7 +106,7 @@ Version		Comment
 		support the new highlight style of Command.
 		Concept to call Add3dExt drawing methods changed:
 		All widgets call the methods now directly and not
-		via pointer in the instance record. 
+		via pointer in the instance record.
 		Integration of the Scrollbar widget from Xaw3d
 		Release 1.4: Adaption to XawPlus, a few but not all
 		bugs fixed, the arrows now have a sunken shape when
@@ -206,7 +206,7 @@ Version		Comment
 		label strings. This makes it possible to use the full
 		range of the UNICODE/UCS2 character set. This mechanism
 		works independent of the locale settings.
- 
+
 		The truncate mechanism now also works fine in UNICODE
 		mode (resource encoding) and in international mode.
 

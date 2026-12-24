@@ -1,10 +1,10 @@
 /*
- * $XTermId: List.c,v 1.10 2025/01/19 14:28:15 tom Exp $
+ * $XTermId: List.c,v 1.12 2026/12/23 20:41:30 tom Exp $
  * $Xorg: List.c,v 1.4 2001/02/09 02:03:44 xorgcvs Exp $
  */
 
 /*
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -254,8 +254,6 @@ GetGCs(Widget w)
 static void
 CalculatedValues(Widget w)
 {
-    int i, len;
-
     ListWidget lw = (ListWidget) w;
 
     /* If both lists are NULL then the list will just be the name of the widget. */
@@ -280,6 +278,9 @@ CalculatedValues(Widget w)
     /* Get column width. */
 
     if (LongestFree(lw)) {
+	int i;
+	int len;
+
 	lw->list.longest = 0;	/* so it will accumulate real longest below */
 
 	if (lw->list.iconList) {
@@ -998,7 +999,6 @@ SetValues(
     ListWidget rl = (ListWidget) request;
     ListWidget nl = (ListWidget) new;
     Boolean redraw = FALSE;
-    int text_height;
     XFontSetExtents *ext = XExtentsOfFontSet(nl->list.fontset);
 
     /* If the request height/width is different, lock it.  Unless its 0. If */
@@ -1036,6 +1036,8 @@ SetValues(
     /* Reset row height. */
 
     if ((cl->list.font != nl->list.font) && (cl->simple.international == False)) {
+	int text_height;
+
 	/* Check, if the row height is determined with the
 	   font or with the icon and set it */
 

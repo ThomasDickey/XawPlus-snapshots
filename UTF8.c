@@ -1,5 +1,5 @@
 /*
- * $XTermId: UTF8.c,v 1.7 2024/04/28 23:33:56 tom Exp $
+ * $XTermId: UTF8.c,v 1.12 2026/12/23 22:20:28 tom Exp $
  */
 
 /**********************************************************************
@@ -21,10 +21,10 @@
  * int mbStrLen()	Calc # of characters in UTF8 string
  * char16 *UTF8toUCS2() Convert UTF8 string to UCS2/UNICODE
  *
- * Copyright 2022,2024  Thomas E. Dickey
- * Copyright (c) Roland Krause 2002, roland_krause@freenet.de
+ * Copyright 2022-2024,2026  Thomas E. Dickey
+ * Copyright 2002 Roland Krause
  *
- * This module is free software; you can redistribute it and/or modify
+ * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
@@ -35,8 +35,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  **********************************************************************/
 
@@ -78,10 +77,9 @@ str16len(const char16 * str16)
 char16 *
 str16chr(char16 *str16, char ch)
 {
-    char *p;
-
     while (*str16) {
-	p = (char *) str16;
+	const char *p = (char *) str16;
+
 	if ((*p++ == '\0') && (*p == ch))
 	    return (str16);
 	str16++;
@@ -149,9 +147,10 @@ mbCharLen(const char *str)
 {
     unsigned char c = (unsigned char) *str;
     unsigned char mask = 0x80;
-    int count = 0;
 
     if (c) {
+	int count = 0;
+
 	while (c & mask) {
 	    count++;
 	    mask >>= 1;
@@ -208,9 +207,8 @@ mbStrLen(const char *str)
 char16 *
 UTF8toUCS2(const char *str)
 {
-    char16 *str16, *p16, testINTEL = 1, c16;
-    int clen, cInString;
-    const char *p;
+    char16 *str16, testINTEL = 1;
+    int cInString;
 
     /* In the first step we try to determine the string
      * length in characters.
@@ -222,6 +220,11 @@ UTF8toUCS2(const char *str)
 
     str16 = (char16 *) malloc((size_t) cInString * sizeof(char16));
     if (str16) {
+	char16 *p16;
+	char16 c16;
+	int clen;
+	const char *p;
+
 	/* Start the conversion: Determine the number of bytes
 	 * for the next character, decode it and store the
 	 * result in our result string
@@ -259,12 +262,12 @@ UTF8toUCS2(const char *str)
 	/* Swap the bytes, if we are on a machine with an INTEL architecture */
 
 	if (*((char *) &testINTEL)) {
-	    char *src, *dest, c;
+	    char *src, *dest;
 
 	    src = dest = (char *) str16;
 	    src++;
 	    while (*src || *dest) {
-		c = *dest;
+		char c = *dest;
 		*dest = *src;
 		*src = c;
 		src += 2;

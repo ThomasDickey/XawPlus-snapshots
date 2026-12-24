@@ -1,11 +1,11 @@
 /*
- * $XTermId: Text.c,v 1.15 2025/12/16 00:19:44 tom Exp $
+ * $XTermId: Text.c,v 1.18 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Text.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
 /***********************************************************
 
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -120,7 +120,7 @@ static void DisplayTextWindow(Widget);
 static void ModifySelection(TextWidget, XawTextPosition, XawTextPosition);
 static void PushCopyQueue(TextWidget, int, int);
 static void UpdateTextInLine(TextWidget, int, Position, Position);
-static void UpdateTextInRectangle(TextWidget, XRectangle *);
+static void UpdateTextInRectangle(TextWidget, const XRectangle *);
 static void PopCopyQueue(TextWidget);
 static void FlushUpdate(TextWidget);
 static Boolean LineAndXYForPosition(TextWidget, XawTextPosition, int *,
@@ -524,7 +524,7 @@ warn_msg(
 	    const char *dir,
 	    const char *desc)
 {
-    char *fmt = "Xaw Text Widget \"%s\": %s scrolling not allowed with %s.\n%s scrolling has been DEACTIVATED.";
+    const char *fmt = "Xaw Text Widget \"%s\": %s scrolling not allowed with %s.\n%s scrolling has been DEACTIVATED.";
     char error_buf[BUFSIZ];
     char *errorp;
     int len;
@@ -552,12 +552,11 @@ Initialize(
 	      Cardinal *num_args GCC_UNUSED)
 {
     TextWidget ctx = (TextWidget) new;
-    char *Horizontal = "Horizontal";
 
     ctx->text.lt.lines = 0;
     ctx->text.lt.info = NULL;
-    (void) bzero((char *) &(ctx->text.origSel), sizeof(XawTextSelection));
-    (void) bzero((char *) &(ctx->text.s), sizeof(XawTextSelection));
+    (void) memset((char *) &(ctx->text.origSel), 0, sizeof(XawTextSelection));
+    (void) memset((char *) &(ctx->text.s), 0, sizeof(XawTextSelection));
     ctx->text.s.type = XawselectPosition;
     ctx->text.salt = NULL;
     ctx->text.hbar = ctx->text.vbar = (Widget) NULL;
@@ -598,6 +597,8 @@ Initialize(
     }
 
     if (ctx->text.scroll_horiz != XawtextScrollNever) {
+	const char *Horizontal = "Horizontal";
+
 	if (ctx->text.wrap != XawtextWrapNever) {
 	    warn_msg(new, Horizontal, "wrapping active");
 	    ctx->text.scroll_horiz = XawtextScrollNever;
@@ -741,8 +742,9 @@ _XawTextNeedsUpdating(
 			 XawTextPosition left,
 			 XawTextPosition right)
 {
-    int i;
     if (left < right) {
+	int i;
+
 	for (i = 0; i < ctx->text.numranges; i++) {
 	    if (left <= ctx->text.updateTo[i] && right >=
 		ctx->text.updateFrom[i]) {
@@ -817,7 +819,6 @@ _XawTextGetSTRING(
 		     XawTextPosition right)
 {
     unsigned char *s;
-    unsigned char c;
     long i, j, n;
     wchar_t *ws, wc;
 
@@ -841,7 +842,7 @@ _XawTextGetSTRING(
 	n = (long) strlen((char *) s);
 	i = 0;
 	for (j = 0; j < n; j++) {
-	    c = s[j];
+	    unsigned char c = s[j];
 	    if (((c >= 0x20) && c <= 0x7f) ||
 		(c >= 0xa0) || (c == XawTAB) || (c == XawLF) || (c == XawESC)) {
 		s[i] = c;
@@ -981,7 +982,7 @@ _XawTextBuildLineTable(
     }
 
     if (force_rebuild || (position != ctx->text.lt.top)) {
-	(void) bzero((char *) ctx->text.lt.info, size);
+	(void) memset((char *) ctx->text.lt.info, 0, size);
 	(void) _BuildLineTable(ctx, ctx->text.lt.top = position,
 			       zeroPosition, 0);
     }
@@ -1061,7 +1062,7 @@ _BuildLineTable(
 	}
 
     if (line < ctx->text.lt.lines)	/* Clear out rest of table. */
-	(void) bzero((char *) (lt + 1),
+	(void) memset((char *) (lt + 1), 0,
 		     (size_t) (ctx->text.lt.lines - line) * sizeof(XawTextLineTableEntry));
 
     ctx->text.lt.info[ctx->text.lt.lines].position = lt->position;
@@ -1095,13 +1096,14 @@ GetWidestLine(TextWidget ctx)
 static void
 CheckVBarScrolling(TextWidget ctx)
 {
-    float first, last;
     Boolean temp = (ctx->text.vbar == NULL);
 
     if (ctx->text.scroll_vert == XawtextScrollNever)
 	return;
 
     if ((ctx->text.lastPos > 0) && (ctx->text.lt.lines > 0)) {
+	float first, last;
+
 	first = (float) ctx->text.lt.top;
 	first /= (float) ctx->text.lastPos;
 	last = (float) ctx->text.lt.info[ctx->text.lt.lines].position;
@@ -1153,7 +1155,7 @@ CheckVBarScrolling(TextWidget ctx)
 void
 _XawTextSetScrollBars(TextWidget ctx)
 {
-    float first, last, widest;
+    float last, widest;
     Boolean temp = (ctx->text.hbar == NULL);
     Boolean vtemp = (ctx->text.vbar == NULL);
 
@@ -1183,6 +1185,8 @@ _XawTextSetScrollBars(TextWidget ctx)
     }
 
     if (ctx->text.hbar != NULL) {
+	float first;
+
 	first = ctx->text.r_margin.left - ctx->text.margin.left;
 	first /= last;
 	XawScrollbarSetThumb(ctx->text.hbar, first, widest);
@@ -1370,7 +1374,7 @@ HJump(
 	 XtPointer callData)	/* percent */
 {
     TextWidget ctx = (TextWidget) closure;
-    float *percent = (float *) callData;
+    const float *percent = (float *) callData;
     Position new_left, old_left = ctx->text.margin.left;
 
     long move;			/*difference of Positions can be bigger than Position; lint err */
@@ -1407,7 +1411,7 @@ UpdateTextInLine(
 		    Position right)
 {
     XawTextPosition pos1, pos2;
-    int width, height, local_left, local_width;
+    int width, height, local_width;
     XawTextLineTableEntry *lt = ctx->text.lt.info + line;
 
     if (((int) (lt->textWidth + ctx->text.margin.left) < left) ||
@@ -1428,8 +1432,8 @@ UpdateTextInLine(
 	    pos2 = GETLASTPOS;
     else {
 	XawTextPosition t_pos;
+	int local_left = ctx->text.margin.left + width;
 
-	local_left = ctx->text.margin.left + width;
 	local_width = right - local_left;
 	XawTextSinkFindPosition(ctx->text.sink, pos1, local_left,
 				local_width, FALSE, &pos2, &width, &height);
@@ -1486,7 +1490,7 @@ VJump(
 	 XtPointer closure,	/* TextWidget */
 	 XtPointer callData)	/* percent */
 {
-    float *percent = (float *) callData;
+    const float *percent = (float *) callData;
     TextWidget ctx = (TextWidget) closure;
     XawTextPosition position, old_top, old_bot;
     XawTextLineTable *lt = &(ctx->text.lt);
@@ -1555,7 +1559,7 @@ ConvertSelection(
     Arg args[1];
 
     XawTextSelectionSalt *salt = NULL;
-    XawTextSelection *s;
+    const XawTextSelection *s;
 
     if (*target == XA_TARGETS(d)) {
 	Atom *targetP, *std_targets;
@@ -1922,15 +1926,14 @@ _SetSelection(
 
     if (left < right) {
 	Widget w = (Widget) ctx;
-	int buffer;
 
 	while (count) {
 	    Atom selection = selections[--count];
+	    int buffer;
 
-/*
- * If this is a cut buffer.
- */
-
+	    /*
+	     * If this is a cut buffer.
+	     */
 	    if ((buffer = GetCutBufferNumber(selection)) != NOT_A_CUT_BUFFER) {
 		unsigned char *ptr, *tptr;
 		unsigned int amount, max_len = (unsigned)
@@ -2099,7 +2102,7 @@ DisplayText(
 {
     TextWidget ctx = (TextWidget) w;
     Position x, y;
-    int height, line, i, lastPos = (int) ctx->text.lastPos;
+    int line, i, lastPos = (int) ctx->text.lastPos;
     XawTextPosition startPos, endPos;
     Boolean clear_eol, done_painting;
 
@@ -2110,6 +2113,7 @@ DisplayText(
 
     for (startPos = pos1, i = line; IsValidLine(ctx, i) &&
 	 (i < ctx->text.lt.lines); i++) {
+	int height;
 
 	if ((endPos = ctx->text.lt.info[i + 1].position) > pos2) {
 	    clear_eol = ((endPos = pos2) >= lastPos);
@@ -2195,7 +2199,7 @@ DoSelection(
 	       Boolean motion)
 {
     XawTextPosition newLeft, newRight;
-    XawTextSelectType newType, *sarray;
+    XawTextSelectType newType;
     Widget src = ctx->text.source;
 
     if (motion)
@@ -2204,6 +2208,8 @@ DoSelection(
 	if ((abs((int) ((long) time - (long) ctx->text.lasttime)) <
 	     MULTI_CLICK_TIME) &&
 	    ((pos >= ctx->text.s.left) && (pos <= ctx->text.s.right))) {
+	    XawTextSelectType *sarray;
+
 	    sarray = ctx->text.sarray;
 	    for (; *sarray != XawselectNull && *sarray != ctx->text.s.type;
 		 sarray++) ;
@@ -2635,7 +2641,7 @@ _XawTextAlterSelection(
  */
 
 static Boolean
-RectanglesOverlap(XRectangle * rect1, XRectangle * rect2)
+RectanglesOverlap(const XRectangle * rect1, const XRectangle * rect2)
 {
     return ((rect1->x < rect2->x + (short) rect2->width) &&
 	    (rect2->x < rect1->x + (short) rect1->width) &&
@@ -2651,7 +2657,7 @@ RectanglesOverlap(XRectangle * rect1, XRectangle * rect2)
  */
 
 static void
-UpdateTextInRectangle(TextWidget ctx, XRectangle * rect)
+UpdateTextInRectangle(TextWidget ctx, const XRectangle * rect)
 {
     XawTextLineTableEntry *info = ctx->text.lt.info;
     int line, x = rect->x, y = rect->y;
@@ -2736,13 +2742,15 @@ static
 void
 FlushUpdate(TextWidget ctx)
 {
-    int i, w;
+    int i;
     XawTextPosition updateFrom, updateTo;
+
     if (!XtIsRealized((Widget) ctx)) {
 	ctx->text.numranges = 0;
 	return;
     }
     while (ctx->text.numranges > 0) {
+	int w;
 	updateFrom = ctx->text.updateFrom[0];
 	w = 0;
 	for (i = 1; i < ctx->text.numranges; i++) {
@@ -2756,7 +2764,7 @@ FlushUpdate(TextWidget ctx)
 	ctx->text.updateFrom[w] = ctx->text.updateFrom[ctx->text.numranges];
 	ctx->text.updateTo[w] = ctx->text.updateTo[ctx->text.numranges];
 	for (i = ctx->text.numranges - 1; i >= 0; i--) {
-	    while (ctx->text.updateFrom[i] <= updateTo && i < ctx->text.numranges) {
+	    while (i < ctx->text.numranges && ctx->text.updateFrom[i] <= updateTo) {
 		updateTo = ctx->text.updateTo[i];
 		ctx->text.numranges--;
 		ctx->text.updateFrom[i] = ctx->text.updateFrom[ctx->text.numranges];
@@ -2778,7 +2786,7 @@ FlushUpdate(TextWidget ctx)
 void
 _XawTextShowPosition(TextWidget ctx)
 {
-    int x, y, lines, number;
+    int x, y, lines;
     Boolean no_scroll;
     XawTextPosition max_pos, top, first;
 
@@ -2809,6 +2817,8 @@ _XawTextShowPosition(TextWidget ctx)
     no_scroll = FALSE;
 
     if (ctx->text.insertPos < first) {	/* We need to scroll down. */
+	int number;
+
 	top = SrcScan(ctx->text.source, ctx->text.insertPos,
 		      XawstEOL, XawsdLeft, 1, FALSE);
 

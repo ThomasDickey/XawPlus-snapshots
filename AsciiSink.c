@@ -1,11 +1,11 @@
 /*
- * $XTermId: AsciiSink.c,v 1.10 2025/01/19 11:52:08 tom Exp $
+ * $XTermId: AsciiSink.c,v 1.12 2026/12/23 20:41:30 tom Exp $
  * $Xorg: AsciiSink.c,v 1.4 2001/02/09 02:03:42 xorgcvs Exp $
  */
 
 /***********************************************************
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -161,15 +161,17 @@ CharWidth(
 	     int x,
 	     unsigned char c)
 {
-    int i, width, nonPrinting;
+    int width, nonPrinting;
     AsciiSinkObject sink = (AsciiSinkObject) w;
     XFontStruct *font = sink->ascii_sink.font;
-    Position *tab;
 
     if (c == XawLF)
 	return (0);
 
     if (c == XawTAB) {
+	int i;
+	Position *tab;
+
 	/* Adjust for Left Margin. */
 	x -= ((TextWidget) XtParent(w))->text.margin.left;
 
@@ -404,7 +406,6 @@ FindDistance(
     Widget source = XawTextGetSource(XtParent(w));
 
     XawTextPosition index, lastPos;
-    unsigned char c;
     XawTextBlock blk;
 
     /* we may not need this */
@@ -412,6 +413,8 @@ FindDistance(
     XawTextSourceRead(source, fromPos, &blk, (int) (toPos - fromPos));
     *resWidth = 0;
     for (index = fromPos; index != toPos && index < lastPos; index++) {
+	unsigned char c;
+
 	if (index - blk.firstPos >= blk.length)
 	    XawTextSourceRead(source, index, &blk, (int) (toPos - fromPos));
 	c = (unsigned char) blk.ptr[index - blk.firstPos];

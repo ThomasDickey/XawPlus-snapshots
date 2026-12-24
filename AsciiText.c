@@ -1,11 +1,11 @@
 /*
- * $XTermId: AsciiText.c,v 1.7 2024/04/29 00:06:22 tom Exp $
+ * $XTermId: AsciiText.c,v 1.9 2026/12/23 20:41:30 tom Exp $
  * $Xorg: AsciiText.c,v 1.4 2001/02/09 02:03:42 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2022,2024  Thomas E. Dickey
+Copyright 2022-2024,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -149,8 +149,6 @@ Initialize(
     int i;
     int tabs[TAB_COUNT], tab;
 
-    MultiSinkObject sink;
-
     /* superclass Initialize can't set the following,
      * as it didn't know the source or sink when it was called */
 
@@ -190,8 +188,8 @@ Initialize(
     if (w->simple.international == True) {
 	Arg list[4];
 	Cardinal ac = 0;
+	MultiSinkObject sink = (MultiSinkObject) w->text.sink;
 
-	sink = (MultiSinkObject) w->text.sink;
 	_XawImRegister(new);
 	XtSetArg(list[ac], XtNfontSet, sink->multi_sink.fontset);
 	ac++;

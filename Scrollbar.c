@@ -1,20 +1,13 @@
 /*
- * $XTermId: Scrollbar.c,v 1.8 2025/01/19 21:18:57 tom Exp $
+ * $XTermId: Scrollbar.c,v 1.11 2026/12/23 20:41:30 tom Exp $
+ * $XConsortium: Scrollbar.c,v 1.70 91/10/16 21:39:40 eswu Exp
  */
 
 /****************************************************************************
 
-Copyright 2015-2024,2025  Thomas E. Dickey
-
-MODIFIED ATHENA SCROLLBAR (USING ARROWHEADS AT ENDS OF TRAVEL)
-Modifications Copyright 1992 by Mitch Trachtenberg
-Rights, permissions, and disclaimer of warranty are as in the
-DEC and MIT notice below.
-$XConsortium: Scrollbar.c,v 1.70 91/10/16 21:39:40 eswu Exp
-
-*****************************************************************************
-
-Copyright (c) 1987, 1988, 1994  X Consortium
+Copyright 2015-2025,2026  Thomas E. Dickey
+Copyright 1992 by Mitch Trachtenberg
+Copyright 1987,1988,1994  X Consortium
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -29,13 +22,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
-AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+ABOVE COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
-used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+Except as contained in this notice, the name(s) of the above copyright
+holder(s) shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in this Software without prior written authorization.
 
 Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.
 
@@ -58,6 +51,11 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 *****************************************************************************
+
+MODIFIED ATHENA SCROLLBAR (USING ARROWHEADS AT ENDS OF TRAVEL)
+by Mitch Trachtenberg.
+Rights, permissions, and disclaimer of warranty are as in the
+DEC and MIT notice.
 
 ScrollBar.c
 created by weissman, Mon Jul  7 13:20:03 1986
@@ -392,9 +390,9 @@ PaintArrows(ScrollbarWidget sbw)
 
 	if (sbw->scrollbar.orientation == XtorientHorizontal) {
 	    int n;
-	    int swap;
+
 	    for (n = 0; n < 20; n++) {
-		swap = pt[n].x;
+		int swap = pt[n].x;
 		pt[n].x = pt[n].y;
 		pt[n].y = (short) swap;
 	    }
@@ -583,10 +581,11 @@ Redisplay(
 	     Region region)
 {
     ScrollbarWidget sbw = (ScrollbarWidget) w;
-    int x, y;
-    unsigned int width, height;
 
     if (XtIsRealized(w)) {
+	int x, y;
+	unsigned int width, height;
+
 	XawSunkenRectangle(w, 0, 0, w->core.width, w->core.height);
 	if (sbw->scrollbar.orientation == XtorientHorizontal) {
 	    x = sbw->scrollbar.topLoc;

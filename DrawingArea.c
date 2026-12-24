@@ -1,5 +1,5 @@
 /*
- * $XTermId: DrawingArea.c,v 1.6 2024/04/29 00:03:55 tom Exp $
+ * $XTermId: DrawingArea.c,v 1.9 2026/12/23 20:41:30 tom Exp $
  */
 
 /***********************************************************************
@@ -9,10 +9,10 @@
  * This widget adds a backing store to the simple widget and defines
  * all(?) drawing functions known from the Xlib for this widget.
  *
- * Copyright 2022,2024  Thomas E. Dickey
- * Copyright (c) Roland Krause 2002, roland_krause@freenet.de
+ * Copyright 2022-2024,2026  Thomas E. Dickey
+ * Copyright 2002 Roland Krause
  *
- * This module is free software; you can redistribute it and/or modify
+ * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
@@ -23,8 +23,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  ***********************************************************************/
 

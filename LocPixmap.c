@@ -1,26 +1,10 @@
 /*
- * $XTermId: LocPixmap.c,v 1.10 2025/12/15 21:46:00 tom Exp $
- */
-
-/*
- * Copyright 2022-2024,2025  Thomas E. Dickey
- *
- * I hacked this up from LocBitmap.c.  Since they (MIT X Consortium) did
- * most of the work and I only hacked it a little bit, I'm including
- * their copyright, HOWEVER, the hacks (specifically the diffs) are
- * Copyright 1990 Robert H. Forsman Jr., distributable under the GNU
- * General Public License.
- *
- * <thoth@cis.ufl.edu>
- *
- * Adapted to XawPlus: Roland Krause 1996.
- * Some bugfixes : Roland Krause 1999
- *
- * roland_krause@freenet.de
- */
-
-/*
+ * $XTermId: LocPixmap.c,v 1.14 2026/12/23 20:41:30 tom Exp $
  * $XConsortium: LocPixmap.c,v 1.4 89/12/10 10:35:21 rws Exp $
+ */
+
+/*
+ * Copyright 2022-2025,2026  Thomas E. Dickey
  *
  * Copyright 1989 Massachusetts Institute of Technology
  *
@@ -42,6 +26,21 @@
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  *
  * Author:  Jim Fulton, MIT X Consortium
+ */
+
+/*
+ * I hacked this up from LocBitmap.c.  Since they (MIT X Consortium) did
+ * most of the work and I only hacked it a little bit, I'm including
+ * their copyright, HOWEVER, the hacks (specifically the diffs) are
+ * Copyright 1990 Robert H. Forsman Jr., distributable under the GNU
+ * General Public License.
+ *
+ * <thoth@cis.ufl.edu>
+ *
+ * Adapted to XawPlus: Roland Krause 1996.
+ * Some bugfixes : Roland Krause 1999
+ *
+ * roland_krause@freenet.de
  */
 
 #include "private.h"
@@ -131,13 +130,12 @@ ExtractXPMColorOverrides(
     /* scan past filename and terminate with \0 */
     for (s = string; *s && !isspace(*s); s++) ;
     if (*s) {
-	char *p;		/* placeholder */
-	size_t len;		/* length of color or symbol name */
-
 	*s = '\0';		/* filename is now separated from the rest of the string */
 	s++;
 
 	while (*s) {
+	    const char *p;	/* placeholder */
+	    size_t len;		/* length of color or symbol name */
 
 	    for (; *s && isspace(*s); s++) ;	/* skip over whitespace */
 	    if (*s == '\0')
@@ -208,7 +206,7 @@ XawLocatePixmapFile(
     Display *dpy = DisplayOfScreen(screen);
     Window root = RootWindowOfScreen(screen);
     Bool try_plain_name = True;
-    XmuCvtCache *cache = _XmuCCLookupDisplay(dpy);
+    const XmuCvtCache *cache = _XmuCCLookupDisplay(dpy);
     char **file_paths = NULL;
     char filename[MAXPATHLEN];
     int i;
@@ -224,6 +222,9 @@ XawLocatePixmapFile(
     attributes.valuemask = XpmColormap | XpmDepth | XpmVisual;
 
     name = (char *) malloc(strlen(PixmapName) + 1);
+    if (name == NULL)
+	return None;
+
     (void) strcpy(name, PixmapName);
     colorsymbols = ExtractXPMColorOverrides(name, &numsymbols);
 

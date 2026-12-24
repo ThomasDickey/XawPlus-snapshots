@@ -1,11 +1,11 @@
 /*
- * $XTermId: Box.c,v 1.8 2025/01/19 14:06:01 tom Exp $
+ * $XTermId: Box.c,v 1.10 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Box.c,v 1.4 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /***********************************************************************
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -510,7 +510,6 @@ GeometryManager(
 		   XtWidgetGeometry * reply GCC_UNUSED)		/* RETURN */
 {
     Dimension width, height, borderWidth;
-    BoxWidget bbw;
 
     /* Position request always denied */
     if ((request->request_mode & CWX && request->x != w->core.x) ||
@@ -519,6 +518,7 @@ GeometryManager(
 
     /* Size changes must see if the new size can be accomodated */
     if (request->request_mode & (CWWidth | CWHeight | CWBorderWidth)) {
+	BoxWidget bbw;
 
 	/* Make all three fields in the request valid */
 	if ((request->request_mode & CWWidth) == 0)

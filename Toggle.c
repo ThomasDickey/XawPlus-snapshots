@@ -1,11 +1,11 @@
 /*
- * $XTermId: Toggle.c,v 1.7 2025/01/19 14:28:15 tom Exp $
+ * $XTermId: Toggle.c,v 1.10 2026/12/23 20:56:39 tom Exp $
  * $Xorg: Toggle.c,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2015-2022,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -376,14 +376,15 @@ GetRadioGroup(Widget w)
 static void
 CreateRadioGroup(Widget w1, Widget w2)
 {
-  char error_buf[BUFSIZ];
   ToggleWidget tw1 = (ToggleWidget) w1;
   ToggleWidget tw2 = (ToggleWidget) w2;
 
   if ( (tw1->toggle.radio_group != NULL) || (tw2->toggle.radio_group != NULL) ) {
-    (void) sprintf(error_buf, "%s %s", "Toggle Widget Error - Attempting",
-	    "to create a new toggle group, when one already exists.");
-    XtWarning(error_buf);
+      char error_buf[BUFSIZ];
+
+      (void) sprintf(error_buf, "%s %s", "Toggle Widget Error - Attempting",
+		     "to create a new toggle group, when one already exists.");
+      XtWarning(error_buf);
   }
 
   AddToRadioGroup( (RadioGroup *)NULL, w1 );
@@ -484,7 +485,6 @@ void
 XawToggleChangeRadioGroup(Widget w, Widget radio_group)
 {
   ToggleWidget tw = (ToggleWidget) w;
-  RadioGroup * group;
 
   RemoveFromRadioGroup(w);
 
@@ -497,6 +497,8 @@ XawToggleChangeRadioGroup(Widget w, Widget radio_group)
     XawToggleUnsetCurrent(radio_group);
 
   if (radio_group != NULL) {
+      RadioGroup * group;
+
       if ((group = GetRadioGroup(radio_group)) == NULL)
 	  CreateRadioGroup(w, radio_group);
       else AddToRadioGroup(group, w);
@@ -545,7 +547,7 @@ XawToggleSetCurrent(Widget radio_group, XtPointer radio_data)
 
   if ( (group = GetRadioGroup(radio_group)) == NULL) {
     local_tog = (ToggleWidget) radio_group;
-    if ( (local_tog->toggle.radio_data == radio_data) )
+    if (local_tog->toggle.radio_data == radio_data)
       if (!local_tog->command.set) {
 	ToggleSet((Widget) local_tog, (XEvent *)NULL, (String *)NULL, (Cardinal *)0);
 	Notify((Widget) local_tog, (XEvent *)NULL, (String *)NULL, (Cardinal *)NULL);
@@ -565,7 +567,7 @@ XawToggleSetCurrent(Widget radio_group, XtPointer radio_data)
 
   while ( group != NULL ) {
     local_tog = (ToggleWidget) group->widget;
-    if ( (local_tog->toggle.radio_data == radio_data) ) {
+    if (local_tog->toggle.radio_data == radio_data) {
       if (!local_tog->command.set) { /* if not already set. */
 	ToggleSet((Widget) local_tog, (XEvent *)NULL, (String *)NULL, (Cardinal *)NULL);
 	Notify((Widget) local_tog, (XEvent *)NULL, (String *)NULL, (Cardinal *)NULL);
@@ -585,12 +587,12 @@ XawToggleSetCurrent(Widget radio_group, XtPointer radio_data)
 void
 XawToggleUnsetCurrent(Widget radio_group)
 {
-  ToggleWidgetClass class;
   ToggleWidget local_tog = (ToggleWidget) radio_group;
 
   /* Special Case no radio group. */
 
   if (local_tog->command.set) {
+    ToggleWidgetClass class;
     class = (ToggleWidgetClass) local_tog->core.widget_class;
     class->toggle_class.Reset(radio_group, NULL, NULL, NULL);
     Notify(radio_group, (XEvent *)NULL, (String *)NULL, (Cardinal *)NULL);

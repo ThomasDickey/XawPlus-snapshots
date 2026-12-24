@@ -1,11 +1,11 @@
 /*
- * $XTermId: AsciiSrc.c,v 1.16 2025/12/16 00:28:04 tom Exp $
+ * $XTermId: AsciiSrc.c,v 1.19 2026/12/23 20:51:49 tom Exp $
  * $Xorg: AsciiSrc.c,v 1.4 2001/02/09 02:03:42 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -110,10 +110,10 @@ static void ClassInitialize(void);
 static void Initialize(Widget, Widget, ArgList, Cardinal *);
 static void Destroy(Widget);
 static void GetValuesHook(Widget, ArgList, Cardinal *);
-static String MyStrncpy(char *, char *, int);
+static String MyStrncpy(char *, const char *, int);
 static char * StorePiecesInString(AsciiSrcObject);
 static Boolean SetValues(Widget, Widget, Widget, ArgList, Cardinal *);
-static Boolean WriteToFile(String, String);
+static Boolean WriteToFile(String, _Xconst char *);
 #ifdef X_NOT_STDC_ENV
 extern int errno;
 #endif
@@ -267,7 +267,7 @@ ReadText(
 {
     AsciiSrcObject src = (AsciiSrcObject) w;
     XawTextPosition count, start;
-    Piece *piece = FindPiece(src, pos, &start);
+    const Piece *piece = FindPiece(src, pos, &start);
 
     text->firstPos = (int) pos;
     text->ptr = piece->text + (pos - start);
@@ -294,7 +294,6 @@ ReplaceText(
     AsciiSrcObject src = (AsciiSrcObject) w;
     Piece *start_piece, *end_piece, *temp_piece;
     XawTextPosition start_first = 0, end_first;
-    int length, firstPos;
 
 /*
  * Editing a read only source is not allowed.
@@ -352,6 +351,7 @@ ReplaceText(
     src->ascii_src.length += -(endPos - startPos) + text->length;
 
     if (text->length != 0) {
+	int length, firstPos;
 
 	/*
 	 * Put in the New Stuff.
@@ -646,7 +646,6 @@ SetValues(
     AsciiSrcObject src = (AsciiSrcObject) new;
     AsciiSrcObject old_src = (AsciiSrcObject) current;
     Boolean total_reset = FALSE, string_set = FALSE;
-    FILE *file;
     int i;
 
     if (old_src->ascii_src.use_string_in_place !=
@@ -664,6 +663,8 @@ SetValues(
 	}
 
     if (string_set || (old_src->ascii_src.type != src->ascii_src.type)) {
+	FILE *file;
+
 	RemoveOldStringOrFile(old_src, string_set);	/* remove old info. */
 	file = InitStringOrFile(src, string_set);	/* Init new info. */
 	LoadPieces(src, file, NULL);	/* load new info into internal buffers. */
@@ -704,9 +705,10 @@ GetValuesHook(
 		 Cardinal *num_args)
 {
     AsciiSrcObject src = (AsciiSrcObject) w;
-    int i;
 
     if (src->ascii_src.type == XawAsciiString) {
+	int i;
+
 	for (i = 0; (Cardinal) i < *num_args; i++)
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->ascii_src.use_string_in_place) {
@@ -909,7 +911,7 @@ RemoveOldStringOrFile(
  */
 
 static Boolean
-WriteToFile(String string, String name)
+WriteToFile(String string, _Xconst char *name)
 {
     int fd;
 
@@ -972,7 +974,6 @@ InitStringOrFile(
 		    Boolean newString)
 {
     const char *open_mode;
-    FILE *file;
     char fileName[TMPSIZ];
 
     if (src->ascii_src.type == XawAsciiString) {
@@ -1045,6 +1046,8 @@ InitStringOrFile(
     }
 
     if (!src->ascii_src.is_tempfile) {
+	FILE *file;
+
 	if ((file = fopen(src->ascii_src.string, open_mode)) != NULL) {
 	    (void) fseek(file, (Off_t) 0, 2);
 	    src->ascii_src.length = (XawTextPosition) ftell(file);
@@ -1244,7 +1247,8 @@ FindPiece(
 
 static String
 MyStrncpy(
-	     char *s1, char *s2,
+	     char *s1,
+	     const char *s2,
 	     int n)
 {
     char buf[256];

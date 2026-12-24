@@ -1,11 +1,11 @@
 /*
- * $XTermId: Form.c,v 1.10 2025/12/16 00:29:48 tom Exp $
+ * $XTermId: Form.c,v 1.12 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Form.c,v 1.4 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /**************************************************************************
 
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -531,11 +531,12 @@ Resize(Widget w)
     FormWidget fw = (FormWidget) w;
     WidgetList children = fw->composite.children;
     int num_children = (int) fw->composite.num_children;
-    Widget *childP;
     Position x, y;
     Dimension width, height;
 
-    if (!fw->form.resize_is_no_op)
+    if (!fw->form.resize_is_no_op) {
+	Widget *childP;
+
 	for (childP = children; childP - children < num_children; childP++) {
 	    FormConstraints form = (FormConstraints) (*childP)->core.constraints;
 	    if (!XtIsManaged(*childP))
@@ -569,6 +570,7 @@ Resize(Widget w)
 	    XtConfigureWidget(*childP, x, y, (Dimension) width, (Dimension) height,
 			      (*childP)->core.border_width);
 	}
+    }
 
     fw->form.old_width = fw->core.width;
     fw->form.old_height = fw->core.height;

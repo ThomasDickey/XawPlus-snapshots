@@ -1,11 +1,11 @@
 /*
- * $XTermId: Command.c,v 1.8 2025/12/16 00:29:48 tom Exp $
+ * $XTermId: Command.c,v 1.10 2026/12/23 20:41:30 tom Exp $
  * $Xorg: Command.c,v 1.5 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /************************************************************************
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -590,13 +590,14 @@ Set(
        Cardinal *num_params GCC_UNUSED)
 {
     CommandWidget cbw = (CommandWidget) w;
-    unsigned int width, height;
-    int offset;
 
     if (cbw->command.set == FALSE) {
 	cbw->command.set = TRUE;
 
 	if (XtIsRealized(w)) {
+	    unsigned int width, height;
+	    int offset;
+
 	    if (cbw->command.helpWidget) {
 		if (cbw->command.helpTimer == 0)
 		    XtPopdown(cbw->command.helpWidget);
@@ -628,15 +629,13 @@ Unset(
 	 Cardinal *num_params GCC_UNUSED)
 {
     CommandWidget cbw = (CommandWidget) w;
-    unsigned int width, height;
-    int offset;
 
     if (cbw->command.set == TRUE) {
 	cbw->command.set = FALSE;
 	if (XtIsRealized(w)) {
-	    offset = (int) cbw->command.highlight_thickness;
-	    width = (unsigned) (w->core.width - 2 * offset);
-	    height = (unsigned) (w->core.height - 2 * offset);
+	    int offset = (int) cbw->command.highlight_thickness;
+	    unsigned width = (unsigned) (w->core.width - 2 * offset);
+	    unsigned height = (unsigned) (w->core.height - 2 * offset);
 
 	    XawRaisedRectangle(w, offset, offset, width, height);
 	}
@@ -678,16 +677,14 @@ Highlight(
 	     Cardinal *num_params GCC_UNUSED)
 {
     CommandWidget cbw = (CommandWidget) w;
-    unsigned int width, height;
-    int offset;
 
     if (XtIsRealized(w)) {
 	if ((cbw->command.set == FALSE) &&
 	    (cbw->command.highlightMode))	/* New highlight mode */
 	{
-	    offset = (int) cbw->command.highlight_thickness;
-	    width = (unsigned) (w->core.width - 2 * offset);
-	    height = (unsigned) (w->core.height - 2 * offset);
+	    int offset = (int) cbw->command.highlight_thickness;
+	    unsigned width = (unsigned) (w->core.width - 2 * offset);
+	    unsigned height = (unsigned) (w->core.height - 2 * offset);
 
 	    XawRaisedRectangle(w, offset, offset, width, height);
 	}
@@ -713,16 +710,14 @@ Unhighlight(
 	       Cardinal *num_params GCC_UNUSED)
 {
     CommandWidget cbw = (CommandWidget) w;
-    unsigned int width, height;
-    int offset;
 
     if (XtIsRealized(w)) {
 	if ((cbw->command.set == FALSE) &&
 	    (cbw->command.highlightMode))	/* New highlight mode */
 	{
-	    offset = (int) cbw->command.highlight_thickness;
-	    width = (unsigned) (w->core.width - 2 * offset);
-	    height = (unsigned) (w->core.height - 2 * offset);
+	    int offset = (int) cbw->command.highlight_thickness;
+	    unsigned width = (unsigned) (w->core.width - 2 * offset);
+	    unsigned height = (unsigned) (w->core.height - 2 * offset);
 
 	    XawFlatRectangle(w, offset, offset, width, height);
 	}

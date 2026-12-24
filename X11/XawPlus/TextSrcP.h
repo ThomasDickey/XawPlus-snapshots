@@ -1,10 +1,10 @@
 /*
- * $XTermId: TextSrcP.h,v 1.5 2025/01/19 14:06:01 tom Exp $
+ * $XTermId: TextSrcP.h,v 1.7 2026/12/23 20:41:30 tom Exp $
  * $Xorg: TextSrcP.h,v 1.4 2001/02/09 02:03:47 xorgcvs Exp $
  */
 
 /**************************************************************************
-Copyright 2015-2022,2025 Thomas E. Dickey
+Copyright 2015-2025,2026 Thomas E. Dickey
 Copyright 2002  Roland Krause
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
@@ -153,7 +153,7 @@ char* _XawTextWCToMB(
 
 wchar_t* _XawTextMBToWC(
     Display*  /* d */,
-    char*     /* str */,
+    const char* /* str */,
     int*      /* len_in_out */
 );
 

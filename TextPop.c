@@ -1,11 +1,11 @@
 /*
- * $XTermId: TextPop.c,v 1.9 2025/12/16 00:23:47 tom Exp $
+ * $XTermId: TextPop.c,v 1.11 2026/12/23 20:41:30 tom Exp $
  * $Xorg: TextPop.c,v 1.4 2001/02/09 02:03:46 xorgcvs Exp $
  */
 
 /*
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -952,7 +952,7 @@ DoSearch(struct SearchAndReplace *search)
     if (pos == XawTextSearchError) {
 	char msgbuf[BUFSIZ];
 	char *msg;
-	char *fmt = "Could not find string \"%s\"";
+	const char *fmt = "Could not find string \"%s\"";
 	int len = (int) (strlen(fmt) + strlen(GetString(search->search_text)));
 
 	if ((size_t) len < sizeof msgbuf)
@@ -1107,7 +1107,7 @@ Replace(
 		    char msgbuf[BUFSIZ];
 		    char *msg;
 		    int len;
-		    char *fmt = "*** Error: Could not find string \"%s\" ***";
+		    const char *fmt = "*** Error: Could not find string \"%s\" ***";
 
 		    len = (int) (strlen(fmt) + strlen(GetString(search->search_text)));
 		    if ((size_t) len < sizeof msgbuf)
@@ -1145,7 +1145,7 @@ Replace(
 	    char msgbuf[BUFSIZ];
 	    char *msg;
 	    int len;
-	    char *fmt = "'%s' with '%s'. ***";
+	    const char *fmt = "'%s' with '%s'. ***";
 
 	    len = (int) (strlen(fmt) + strlen(find.ptr) + strlen(replace.ptr));
 	    if ((size_t) len < sizeof msgbuf)

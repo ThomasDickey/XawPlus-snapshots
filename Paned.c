@@ -1,11 +1,11 @@
 /*
- * $XTermId: Paned.c,v 1.11 2025/01/19 14:24:46 tom Exp $
+ * $XTermId: Paned.c,v 1.14 2026/12/23 20:48:22 tom Exp $
  * $Xorg: Paned.c,v 1.4 2001/02/09 02:03:45 xorgcvs Exp $
  */
 
 /*************************************************************************
 
-Copyright 2015-2024,2025  Thomas E. Dickey
+Copyright 2015-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -793,7 +793,7 @@ static void
 _DrawInternalBorders(PanedWidget pw, GC gc1, GC gc2)
 {
     Widget *childP;
-    int on_loc, off_loc;
+    int off_loc;
     unsigned int on_size, off_size;
 
     off_loc = 0;
@@ -801,6 +801,8 @@ _DrawInternalBorders(PanedWidget pw, GC gc1, GC gc2)
     on_size = (unsigned int) pw->paned.internal_bw;
 
     ForAllPanes(pw, childP) {
+	int on_loc;
+
 	on_loc = IsVert(pw) ? (*childP)->core.y : (*childP)->core.x;
 	on_loc -= 2 * (int) on_size;
 
@@ -990,7 +992,7 @@ MoveGripAdjustment(
  * to go beyond the min or max size allowed.
  */
 
-    if ((dir == ThisBorderOnly)) {
+    if (dir == ThisBorderOnly) {
 	int old_add_size = add_size, old_sub_size;
 
 	AssignMax(add_size, (int) PaneInfo(pw->paned.whichadd)->min);

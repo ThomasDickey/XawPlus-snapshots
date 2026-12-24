@@ -1,11 +1,11 @@
 /*
- * $XTermId: Label.c,v 1.11 2025/12/16 00:29:48 tom Exp $
+ * $XTermId: Label.c,v 1.15 2026/12/23 20:54:42 tom Exp $
  * $Xorg: Label.c,v 1.5 2001/02/09 02:03:43 xorgcvs Exp $
  */
 
 /*************************************************************************
 
-Copyright 2022-2024,2025  Thomas E. Dickey
+Copyright 2022-2025,2026  Thomas E. Dickey
 Copyright 1987, 1988, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
@@ -200,20 +200,19 @@ SetWidthAndHeight8Bit(
 			 LabelWidget lw)
 {
     XFontStruct *fs = lw->label.font;
-    int width;
     char *nl, *label;
 
     lw->label.label_height = (Dimension) (fs->max_bounds.ascent + fs->max_bounds.descent);
     if (lw->label.label == NULL) {
 	lw->label.label_len = 0;
 	lw->label.label_width = 0;
-    } else if ((nl = index(lw->label.label, '\n')) != NULL) {
+    } else if ((nl = strchr(lw->label.label, '\n')) != NULL) {
 	/* 8 bit multiline label */
 
 	lw->label.label_len = MULTI_LINE_LABEL;
 	lw->label.label_width = 0;
-	for (label = lw->label.label; nl != NULL; nl = index(label, '\n')) {
-	    width = XTextWidth(fs, label, (int) (nl - label));
+	for (label = lw->label.label; nl != NULL; nl = strchr(label, '\n')) {
+	    int width = XTextWidth(fs, label, (int) (nl - label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	    label = nl + 1;
@@ -222,7 +221,7 @@ SetWidthAndHeight8Bit(
 		    (Dimension) (fs->max_bounds.ascent + fs->max_bounds.descent);
 	}
 	if (*label) {
-	    width = XTextWidth(fs, label, (int) strlen(label));
+	    int width = XTextWidth(fs, label, (int) strlen(label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	}
@@ -240,7 +239,6 @@ SetWidthAndHeight2Byte(
 			  LabelWidget lw)
 {
     XFontStruct *fs = lw->label.font;
-    int width;
     char16 *wnl, *label;
 
     lw->label.label_height = (Dimension) (fs->max_bounds.ascent + fs->max_bounds.descent);
@@ -254,7 +252,7 @@ SetWidthAndHeight2Byte(
 	lw->label.label_width = 0;
 	for (label = (char16 *) lw->label.label; wnl != NULL;
 	     wnl = str16chr(label, '\n')) {
-	    width = XTextWidth16(fs, (XChar2b *) label, (int) (wnl - label));
+	    int width = XTextWidth16(fs, (XChar2b *) label, (int) (wnl - label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	    label = wnl + 1;
@@ -263,7 +261,7 @@ SetWidthAndHeight2Byte(
 		    (Dimension) (fs->max_bounds.ascent + fs->max_bounds.descent);
 	}
 	if (*label) {
-	    width = XTextWidth16(fs, (XChar2b *) label, (int) str16len(label));
+	    int width = XTextWidth16(fs, (XChar2b *) label, (int) str16len(label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	}
@@ -283,19 +281,18 @@ SetWidthAndHeightMulti(
     XFontSet fset = lw->label.fontset;
     XFontSetExtents *ext = XExtentsOfFontSet(fset);
     char *label, *nl;
-    int width;
 
     lw->label.label_height = ext->max_logical_extent.height;
     if (lw->label.label == NULL) {
 	lw->label.label_len = 0;
 	lw->label.label_width = 0;
-    } else if ((nl = index(lw->label.label, '\n')) != NULL) {
+    } else if ((nl = strchr(lw->label.label, '\n')) != NULL) {
 	/* Multibyte multiline label */
 
 	lw->label.label_len = MULTI_LINE_LABEL;
 	lw->label.label_width = 0;
-	for (label = lw->label.label; nl != NULL; nl = index(label, '\n')) {
-	    width = XmbTextEscapement(fset, label, (int) (nl - label));
+	for (label = lw->label.label; nl != NULL; nl = strchr(label, '\n')) {
+	    int width = XmbTextEscapement(fset, label, (int) (nl - label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	    label = nl + 1;
@@ -303,7 +300,7 @@ SetWidthAndHeightMulti(
 		lw->label.label_height += ext->max_logical_extent.height;
 	}
 	if (*label) {
-	    width = XmbTextEscapement(fset, label, (int) strlen(label));
+	    int width = XmbTextEscapement(fset, label, (int) strlen(label));
 	    if (width > (int) lw->label.label_width)
 		lw->label.label_width = (Dimension) width;
 	}
@@ -612,7 +609,6 @@ Redisplay(
     int len = lw->label.label_len;
     char *label = lw->label.label;
     Position y = lw->label.label_y + lw->label.font->max_bounds.ascent;
-    XFontSetExtents *ext;
 
     if (lw->label.pixmap == None) {
 	/* Display left bitmap or pixmap */
@@ -669,11 +665,11 @@ Redisplay(
 		/* Special handling of multibyte code: Get infos about the font set */
 
 		if (lw->simple.international == True) {
-		    ext = XExtentsOfFontSet(lw->label.fontset);
+		    XFontSetExtents *ext = XExtentsOfFontSet(lw->label.fontset);
 		    y = (Position) (lw->label.label_y + abs(ext->max_ink_extent.y));
 		    if (len == MULTI_LINE_LABEL) {
 			char *nl;
-			while ((nl = index(label, '\n')) != NULL) {
+			while ((nl = strchr(label, '\n')) != NULL) {
 			    len = (int) (nl - label);
 			    _DrawLabelString(lw, label, (int) y, len);
 			    y += (Position) ext->max_ink_extent.height;
@@ -683,7 +679,7 @@ Redisplay(
 		} else {
 		    if (len == MULTI_LINE_LABEL) {
 			char *nl;
-			while ((nl = index(label, '\n')) != NULL) {
+			while ((nl = strchr(label, '\n')) != NULL) {
 			    len = (int) (nl - label);
 			    _DrawLabelString(lw, label, (int) y, len);
 			    y += (Position)
@@ -732,9 +728,8 @@ DoTruncate8(
 	       LabelWidget lw,
 	       int usableWidth)
 {
-    int newlen, fullLen, currentWidth;
-    static char *dots = "..";
-    char *p;
+    int newlen, fullLen;
+    static _Xconst char dots[] = { ".." };
 
     fullLen = (int) strlen(lw->label.label_full_len);
 
@@ -746,11 +741,11 @@ DoTruncate8(
 	/* Handling for a proportional font:
 	 * Calculate character by character how long the string have to be.
 	 */
-	currentWidth = XTextWidth(lw->label.font, dots, 2);
+	int currentWidth = XTextWidth(lw->label.font, dots, 2);
 	newlen = 0;
 
 	if (lw->label.truncLeftSide) {	/* Truncate from the left side */
-	    p = &lw->label.label_full_len[fullLen];
+	    char *p = &lw->label.label_full_len[fullLen];
 	    while ((currentWidth < usableWidth) && (newlen < fullLen)) {
 		newlen++;
 		p--;
@@ -758,7 +753,7 @@ DoTruncate8(
 	    }
 	    newlen++;		/* for the dots, otherwise we have to decrement newlen */
 	} else {		/* Truncate from the right side */
-	    p = lw->label.label_full_len;
+	    char *p = lw->label.label_full_len;
 	    while ((currentWidth < usableWidth) && (newlen < fullLen)) {
 		newlen++;
 		currentWidth += XTextWidth(lw->label.font, p, 1);
@@ -797,9 +792,9 @@ DoTruncate16(
 		LabelWidget lw,
 		int usableWidth)
 {
-    int newlen, fullLen, currentWidth;
-    static char *dots = "..";
-    char16 *p, *wLabel, *dots16;
+    int newlen, fullLen;
+    static _Xconst char dots[] = { ".." };
+    char16 *wLabel, *dots16;
 
     dots16 = UTF8toUCS2(dots);
     fullLen = str16len((char16 *) lw->label.label_full_len);
@@ -812,10 +807,11 @@ DoTruncate16(
 	/* Handling for a proportional font:
 	 * Calculate character by character how long the string have to be.
 	 */
-	currentWidth = XTextWidth16(lw->label.font, (XChar2b *) dots16, 2);
+	int currentWidth = XTextWidth16(lw->label.font, (XChar2b *) dots16, 2);
 	newlen = 0;
 
 	if (lw->label.truncLeftSide) {	/* Truncate from the left side */
+	    char16 *p;
 	    wLabel = (char16 *) lw->label.label_full_len;
 	    p = &wLabel[fullLen];
 	    while ((currentWidth < usableWidth) && (newlen < fullLen)) {
@@ -825,7 +821,7 @@ DoTruncate16(
 	    }
 	    newlen++;		/* for the dots, otherwise we have to decrement newlen */
 	} else {		/* Truncate from the right side */
-	    p = (char16 *) lw->label.label_full_len;
+	    char16 *p = (char16 *) lw->label.label_full_len;
 	    while ((currentWidth < usableWidth) && (newlen < fullLen)) {
 		newlen++;
 		currentWidth += XTextWidth16(lw->label.font, (XChar2b *) p, 1);
@@ -867,7 +863,7 @@ DoTruncateMulti(
 		   int usableWidth)
 {
     int newlen, noOfChars, fullLen, currentWidth, charLen;
-    static char *dots = "..";	/* This is also a correct multibyte code */
+    static _Xconst char dots[] = { ".." };
     char *p;
 
     fullLen = (int) strlen(lw->label.label_full_len);
@@ -881,6 +877,7 @@ DoTruncateMulti(
     /* In international environments we always truncate from the right side */
 
     p = lw->label.label_full_len;
+    charLen = 0;
     while ((currentWidth < usableWidth) && (newlen < fullLen)) {
 	charLen = mblen(p, strlen(p));
 	currentWidth += XmbTextEscapement(lw->label.fontset, p, charLen);
@@ -935,15 +932,13 @@ TruncateLabelString(
 		       LabelWidget lw,
 		       Dimension currentWidth)
 {
-    int usableWidth;
-
     if ((lw->label.pixmap == None) && (lw->label.label_len !=
 				       MULTI_LINE_LABEL) &&
 	(lw->label.label != NULL)) {
 	/* Label string will be displayed and is not multi line:
 	 * Check if the string fits into the widget.
 	 */
-	usableWidth = currentWidth - 2 * lw->label.internal_width;
+	int usableWidth = currentWidth - 2 * lw->label.internal_width;
 	if (lw->label.label_width > usableWidth) {
 	    /* Widget size is to small to display the current label string.
 	     * The label string will be truncated until it fits into the

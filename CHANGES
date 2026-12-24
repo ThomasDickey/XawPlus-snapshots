@@ -1,3 +1,84 @@
+2026-12-23  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* Vendor.c, XawIm.c, X11/XawPlus/VendorEP.h:
+	Revise the way XawVendorShellExtResize is invoked from XawIm.c, fixing a
+	type mismatch reported by linktime optimization
+
+	* StrToPmap.c, UTF8.c, UTF8.h, X11/XawPlus/DrawingArea.h,
+	  X11/XawPlus/DrawingAreaP.h, X11/XawPlus/IconList.h,
+	  X11/XawPlus/StrToPmap.h:
+	use web address for FSF rather than street address
+
+	* package/XawPlus.spec: fixes for rpmlint
+
+	* makefile.in: corrected permissions installing headers
+
+	* package/XawPlus.spec: enable compiler-hardening options.
+
+	* package/XawPlus.spec: use archive url, not homepage
+
+	* package/debian/watch, package/XawPlus.spec: update urls
+
+	* MenuButton.c: gcc16 c89 warning
+
+	* Toggle.c, Label.c, MultiSrc.c, AsciiSrc.c, Paned.c: gcc16-warning
+
+	* AsciiSink.c, AsciiSrc.c, AsciiText.c, Box.c, Command.c, DrawingArea.c,
+	  Form.c, Label.c, List.c, LocPixmap.c, MenuButton.c, MultiSink.c,
+	  MultiSrc.c, Paned.c, Scrollbar.c, Simple.c, SimpleMenu.c, StrToPmap.c,
+	  StripChart.c, Text.c, TextAction.c, TextPop.c, TextSrc.c, TextTr.c,
+	  Toggle.c, Tree.c, UTF8.c, UTF8.h, Viewport.c,
+	  X11/XawPlus/DrawingArea.h, X11/XawPlus/DrawingAreaP.h,
+	  X11/XawPlus/IconList.h, X11/XawPlus/MultiSink.h,
+	  X11/XawPlus/StrToPmap.h, X11/XawPlus/TextSrcP.h,
+	  X11/XawPlus/VendorEP.h, XawIm.c, configure.in:
+	bump
+
+	* Label.c: gcc warning
+
+	* MultiSink.c: fix possibly-uninitialized variable
+
+	* DrawingArea.c, README, TextTr.c, config_h.in, configure.in,
+	  package/XawPlus.spec, test/Makefile:
+	trim-blanks
+
+	* package/debian/copyright, VERSION, package/XawPlus.spec,
+	  package/debian/changelog:
+	bump
+
+	* TextSrc.c, X11/XawPlus/TextSrcP.h, LocPixmap.c, XawIm.c, Text.c,
+	  AsciiSink.c, AsciiSrc.c, AsciiText.c, Box.c, Command.c, Form.c,
+	  Label.c, List.c, MenuButton.c, MultiSink.c, MultiSrc.c, Paned.c,
+	  Scrollbar.c, Simple.c, SimpleMenu.c, StripChart.c, TextAction.c,
+	  TextPop.c, Toggle.c, Tree.c, UTF8.c, Viewport.c:
+	cppcheck-fixes
+
+	* UTF8.c, UTF8.h, X11/XawPlus/DrawingArea.h, X11/XawPlus/StrToPmap.h:
+	consistently refer to this as a "program"
+
+	* package/debian/copyright: improve texts for copyright notices
+
+	* LocPixmap.c, StrToPmap.c, X11/XawPlus/DrawingAreaP.h,
+	  X11/XawPlus/IconList.h, DrawingArea.c, UTF8.h, UTF8.c:
+	use standard format for copyright/year/author
+
+	* X11/XawPlus/MultiSink.h, X11/XawPlus/VendorEP.h, XawIm.c, MultiSrc.c,
+	  MultiSink.c:
+	fix spelling/grammar
+
+	* Scrollbar.c:
+	tweak the wording of the MIT-X11 copyright/license to reflect multiple contributors
+
+2026-11-21  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* configure: regen
+
+	* aclocal.m4: resync with my-autoconf
+
+2026-05-17  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* config.guess, config.sub: update to 2026-05-17
+
 2025-12-15  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* Command.c, Form.c, Label.c, StrToPmap.c, AsciiSrc.c, MultiSrc.c,
@@ -68,18 +149,18 @@
 
 	* configure: regen
 
-	* package/XawPlus.map: RCS_BASE
+	* package/XawPlus.map: versioned symbols for XawPlus
 
 	* configure.in: specify name of versioned-symbol map
 
 	* makefile.in: set up for versioned symbols
 
-	* package/XawPlus.sym: RCS_BASE
+	* package/XawPlus.sym: public symbols for XawPlus
 
 	* aclocal.m4:
 	fix for CF_WITH_VERSIONED_SYMS in case it follows CF_SHARED_OR_LIBTOOL
 
-	* package/debian/xawplus.lintian-overrides: RCS_BASE
+	* package/debian/xawplus.lintian-overrides: override lintian warnings
 
 	* package/debian/rules:
 	revised to get hardening flags and put the library in the multiarch directory
@@ -344,7 +425,7 @@
 	  TextSrc.c, Vendor.c:
 	add/use private.h for config.h related-definitions
 
-	* private.h: RCS_BASE
+	* private.h: private header, for autoconf and compiler-warnings
 
 	* AsciiSink.c, Toggle.c:
 	add/use private.h for config.h related-definitions
@@ -472,7 +553,7 @@
 
 	* makefile.in: convert library construction to form I used in dialog
 
-	* configure: RCS_BASE
+	* configure: configure script
 
 	* configure.in: add variables used by internal macros
 
@@ -486,7 +567,7 @@
 
 	* configure.in: add internal macros for shlib-rules
 
-	* aclocal.m4: RCS_BASE
+	* aclocal.m4: autoconf macros needed for XawPlus
 
 	* configure.in: keep CF_X_EXT used in CF_X_ATHENA
 
@@ -497,28 +578,30 @@
 	* makefile.in:
 	simplify, using suffix-rule and reorganizing for readability
 
-	* VERSION: RCS_BASE
+	* VERSION: version of this library
 
 	* configure.in: use CF_PROG_LINT
 
 	* makefile.in: drop "installxaw" rule
 	start merging in definitions from my other programs to autoconf this...
 
-	* configure.in, config_h.in: RCS_BASE
+	* configure.in: template for configure script
+
+	* config_h.in: template for config.h
 
 2014-09-01  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.sub: RCS_BASE
+	* config.sub: configure script utility
 
 2014-04-19  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.guess: RCS_BASE
+	* config.guess: configure script utility
 
 2011-02-12  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* makefile.in: RCS_BASE
-
 	* Makefile: fix typo
+
+	* makefile.in: template for makefile
 
 	* Makefile: workable install-rule for Debian 5.0
 
@@ -540,13 +623,13 @@
 
 2003-11-29  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* install-sh: RCS_BASE
+	* install-sh: reusable install-script
 
 2002-09-13  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* doc/AsciiSource.html, doc/Command.html, doc/Dialog.html,
 	  doc/DrawingArea.html, doc/Form.html, doc/Grip.html, doc/IconList.html:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-09-12  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -556,11 +639,11 @@
 	  doc/StripChart.html, doc/TextFuncs.html, doc/TextSink.html,
 	  doc/TextSource.html, doc/Toggle.html, doc/Tree.html, doc/index.html,
 	  README:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-09-10  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* test/test_menu.c, SmeBSB.c: RCS_BASE
+	* test/test_menu.c, SmeBSB.c: XawPlus-3.1.0
 
 2002-09-07  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -573,7 +656,7 @@
 	  X11/XawPlus/TextSinkP.h, X11/XawPlus/TextSink.h, TextSink.c,
 	  TextPop.c, X11/XawPlus/TextP.h, TextAction.c, X11/XawPlus/Text.h,
 	  Text.c:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-09-01  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -586,14 +669,14 @@
 	  X11/XawPlus/Scrollbar.h, Scrollbar.c, X11/XawPlus/Reports.h,
 	  X11/XawPlus/RepeaterP.h, X11/XawPlus/Repeater.h, Repeater.c,
 	  X11/XawPlus/PortholeP.h, Porthole.c, X11/XawPlus/Porthole.h:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-08-21  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* X11/XawPlus/PannerP.h, X11/XawPlus/Panner.h, Panner.c,
 	  X11/XawPlus/PanedP.h, X11/XawPlus/Paned.h, Paned.c,
 	  X11/XawPlus/MultiSrcP.h, X11/XawPlus/MultiSrc.h, MultiSrc.c:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-08-20  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -601,7 +684,7 @@
 	  X11/XawPlus/MenuButton.h, MenuButton.c, X11/XawPlus/MenuButtoP.h,
 	  X11/XawPlus/ListP.h, X11/XawPlus/List.h, List.c, X11/XawPlus/LabelP.h,
 	  Label.c, X11/XawPlus/Label.h:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-08-13  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -610,59 +693,59 @@
 	  X11/XawPlus/DialogP.h, X11/XawPlus/CommandP.h, X11/XawPlus/Command.h,
 	  X11/XawPlus/Cardinals.h, X11/XawPlus/BoxP.h, X11/XawPlus/Box.h, Box.c,
 	  X11/XawPlus/AsciiTextP.h, X11/XawPlus/AsciiText.h:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-08-12  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* AsciiText.c, X11/XawPlus/AsciiSrcP.h, X11/XawPlus/AsciiSrc.h,
 	  AsciiSrc.c, X11/XawPlus/AsciiSinkP.h, X11/XawPlus/AsciiSink.h,
 	  AsciiSink.c:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-08-11  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* test/mini-question.xpm: RCS_BASE
+	* test/mini-question.xpm: XawPlus-3.1.0
 
 2002-08-10  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* test/Makefile, UTF8.c: RCS_BASE
+	* test/Makefile, UTF8.c: XawPlus-3.1.0
 
 2002-07-31  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* doc/SmeBSB.html: RCS_BASE
+	* doc/SmeBSB.html: XawPlus-3.1.0
 
 2002-07-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* UTF8.h: RCS_BASE
+	* UTF8.h: XawPlus-3.1.0
 
 2002-07-10  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* doc/Viewport.html, doc/TextActions.html, doc/Text.html,
 	  doc/SmeLine.html, doc/Sme.html, doc/Box.html, doc/AsciiText.html,
 	  doc/AsciiSink.html:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2002-07-09  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* DrawingArea.c, X11/XawPlus/DrawingArea.h, X11/XawPlus/StrToPmap.h,
 	  StrToPmap.c, LocPixmap.c, X11/XawPlus/IconList.h,
 	  X11/XawPlus/DrawingAreaP.h:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2001-07-14  Thomas E. Dickey  <dickey@clark.net>
 
-	* GPL: RCS_BASE
+	* GPL: XawPlus-3.1.0
 
 2000-04-14  Thomas E. Dickey  <dickey@clark.net>
 
 	* test/test_pixmap.c, test/test_encoding.c, test/test_scrbar.c:
-	RCS_BASE
+	XawPlus-3.1.0
 
 2000-04-10  Thomas E. Dickey  <dickey@clark.net>
 
-	* test/exit.xpm: RCS_BASE
+	* test/exit.xpm: XawPlus-3.1.0
 
 1999-05-24  Thomas E. Dickey  <dickey@clark.net>
 
-	* XawPlusLogo.xpm: RCS_BASE
+	* XawPlusLogo.xpm: XawPlus-3.1.0
 
